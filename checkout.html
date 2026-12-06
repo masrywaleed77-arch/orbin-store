@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>إتمام الأوردر | أوربين</title>
+<meta name="description" content="اكتب بياناتك وابعت أوردرك على واتساب. الدفع عند الاستلام.">
+<meta name="theme-color" content="#10203A">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="أوربين">
+<meta property="og:title" content="إتمام الأوردر | أوربين">
+<meta property="og:description" content="اكتب بياناتك وابعت أوردرك على واتساب. الدفع عند الاستلام.">
+<meta property="og:image" content="assets/img/logo-square.jpg">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div class="marquee" aria-label="مميزات المتجر">
+  <span>الدفع عند الاستلام</span><span>توصيل لكل المحافظات</span><span>استبدال أو استرجاع المنتج المعيب خلال 14 يوم</span>
+  <span>الدفع عند الاستلام</span><span>توصيل لكل المحافظات</span><span>استبدال أو استرجاع المنتج المعيب خلال 14 يوم</span>
+</div></div></div>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="index.html" aria-label="أوربين - الصفحة الرئيسية"><img src="assets/img/logo-mark.png" alt="أوربين" height="30"></a>
+  <nav class="nav" aria-label="التنقل الرئيسي">
+    <a href="index.html">الرئيسية</a><a href="index.html#products">المنتجات</a><a href="index.html#how">إزاي تطلب</a><a href="shipping.html">الشحن</a>
+  </nav>
+  <div class="header-actions">
+    <a class="icon-btn cart-btn" href="cart.html" aria-label="السلة">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg><span class="cart-count" data-cart-count data-empty="true">0</span>
+    </a>
+  </div>
+</div></header>
+
+<div class="wrap">
+  <div class="page-head"><h1>إتمام الأوردر</h1><p>اكتب بياناتك، والأوردر بيتبعت على واتساب في رسالة جاهزة.</p></div>
+  <div class="checkout" id="checkout-root">
+    <form class="form-card" id="order-form" novalidate>
+      <h2>بيانات التوصيل</h2>
+      <p class="hint">البيانات دي بنستخدمها للتوصيل والتأكيد بس.</p>
+      <div class="field">
+        <label for="f-name">الاسم <span class="req">*</span></label>
+        <input id="f-name" name="name" type="text" autocomplete="name" placeholder="اسمك بالكامل" required>
+        <span class="err">اكتب اسمك بالكامل (3 حروف على الأقل).</span>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-phone">رقم الموبايل <span class="req">*</span></label>
+          <input id="f-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required>
+          <span class="err">اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ010 أو 011 أو 012 أو 015).</span>
+        </div>
+        <div class="field">
+          <label for="f-gov">المحافظة <span class="req">*</span></label>
+          <select id="f-gov" name="gov" required>
+            <option value="">اختار المحافظة</option>
+            <option value="القاهرة">القاهرة</option>
+<option value="الجيزة">الجيزة</option>
+<option value="الإسكندرية">الإسكندرية</option>
+<option value="الدقهلية">الدقهلية</option>
+<option value="الشرقية">الشرقية</option>
+<option value="القليوبية">القليوبية</option>
+<option value="المنوفية">المنوفية</option>
+<option value="الغربية">الغربية</option>
+<option value="البحيرة">البحيرة</option>
+<option value="كفر الشيخ">كفر الشيخ</option>
+<option value="دمياط">دمياط</option>
+<option value="بورسعيد">بورسعيد</option>
+<option value="الإسماعيلية">الإسماعيلية</option>
+<option value="السويس">السويس</option>
+<option value="شمال سيناء">شمال سيناء</option>
+<option value="جنوب سيناء">جنوب سيناء</option>
+<option value="الفيوم">الفيوم</option>
+<option value="بني سويف">بني سويف</option>
+<option value="المنيا">المنيا</option>
+<option value="أسيوط">أسيوط</option>
+<option value="سوهاج">سوهاج</option>
+<option value="قنا">قنا</option>
+<option value="الأقصر">الأقصر</option>
+<option value="أسوان">أسوان</option>
+<option value="البحر الأحمر">البحر الأحمر</option>
+<option value="الوادي الجديد">الوادي الجديد</option>
+<option value="مطروح">مطروح</option>
+          </select>
+          <span class="err">اختار المحافظة.</span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-address">العنوان بالتفصيل <span class="req">*</span></label>
+        <textarea id="f-address" name="address" placeholder="المنطقة، الشارع، رقم العمارة، الدور، الشقة، وأي علامة مميزة" required></textarea>
+        <span class="err">اكتب العنوان بالتفصيل (10 حروف على الأقل).</span>
+      </div>
+      <div class="field">
+        <label for="f-notes">ملاحظات (اختياري)</label>
+        <input id="f-notes" name="notes" type="text" placeholder="أي حاجة تحب تقولها عن الأوردر">
+      </div>
+      <button class="btn btn-gold btn-block" id="send-whatsapp" type="submit">ابعت الأوردر على واتساب</button>
+      <div class="wa-fallback" id="wa-fallback">
+        <p class="hint" style="margin:14px 0 8px">لو الواتساب مفتحش عندك، انسخ الرسالة دي وابعتها على واتساب 01120019903:</p>
+        <textarea id="wa-text" readonly></textarea>
+        <div class="copy-row">
+          <button class="btn btn-line btn-sm" id="copy-order" type="button">انسخ الرسالة</button>
+          <a class="btn btn-navy btn-sm" href="https://wa.me/20112019903" target="_blank" rel="noopener">افتح واتساب</a>
+        </div>
+      </div>
+    </form>
+    <aside class="summary">
+      <h2>ملخص الأوردر</h2>
+      <div id="checkout-summary"></div>
+    </aside>
+  </div>
+</div>
+<footer class="site-footer"><div class="wrap">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <img src="assets/img/logo-square.jpg" alt="أوربين" width="64" height="64">
+      <p>أوربين: كل اللي محتاجه لبيتك في مكان واحد. الدفع عند الاستلام وتوصيل لكل المحافظات.</p>
+    </div>
+    <div class="footer-links">
+      <div><h4>المتجر</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#products">المنتجات</a>
+        <a href="cart.html">السلة</a>
+      </div>
+      <div><h4>المساعدة</h4>
+        <a href="shipping.html">معلومات الشحن</a>
+        <a href="returns.html">سياسة الإرجاع</a>
+        <a href="checkout.html">إتمام الأوردر</a>
+      </div>
+      <div><h4>تواصل</h4>
+        <a href="https://wa.me/20112019903" target="_blank" rel="noopener">واتساب 01120019903</a>
+        <span>الدفع عند الاستلام</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 أوربين. جميع الحقوق محفوظة.</span>
+    <span>الأسعار بالجنيه المصري.</span>
+  </div>
+</div></footer>
+<div class="toast" id="toast" aria-live="polite"></div>
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body></html>
