@@ -56,6 +56,62 @@ window.ORBIN = {
    "price": 1732,
    "image": "assets/img/drill-set-1.webp",
    "url": "products/drill-set/"
+  },
+  {
+   "slug": "projector",
+   "name": "بروجيكتور محمول HD 1080P واي فاي",
+   "price": 1995,
+   "image": "assets/img/projector-1.webp",
+   "url": "products/projector/"
+  },
+  {
+   "slug": "bt-speaker",
+   "name": "مكبر صوت بلوتوث محمول WSJAR",
+   "price": 500,
+   "image": "assets/img/bt-speaker-1.webp",
+   "url": "products/bt-speaker/"
+  },
+  {
+   "slug": "game-stick",
+   "name": "Game Stick PRO 4K + حامل موبايل",
+   "price": 1000,
+   "image": "assets/img/game-stick-1.webp",
+   "url": "products/game-stick/"
+  },
+  {
+   "slug": "borescope",
+   "name": "كاميرا فحص بمنظار 5 متر + حامل موبايل",
+   "price": 790,
+   "image": "assets/img/borescope-1.webp",
+   "url": "products/borescope/"
+  },
+  {
+   "slug": "beach-tennis",
+   "name": "مضارب تنس شاطئي ملونة مع كرة",
+   "price": 293,
+   "image": "assets/img/beach-tennis-1.webp",
+   "url": "products/beach-tennis/"
+  },
+  {
+   "slug": "resistance-bands",
+   "name": "أحزمة مقاومة للياقة 11 قطعة",
+   "price": 415,
+   "image": "assets/img/resistance-bands-1.webp",
+   "url": "products/resistance-bands/"
+  },
+  {
+   "slug": "ab-wheel",
+   "name": "عجلة بطن + جهاز تمرين منزلي",
+   "price": 1000,
+   "image": "assets/img/ab-wheel-1.webp",
+   "url": "products/ab-wheel/"
+  },
+  {
+   "slug": "slim-vest",
+   "name": "فيست رياضي للتخسيس",
+   "price": 360,
+   "image": "assets/img/slim-vest-1.webp",
+   "url": "products/slim-vest/"
   }
  ]
 };
