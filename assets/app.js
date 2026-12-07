@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var CFG = window.ORBIN || { products: [], phone: "20112019903" };
+  var CFG = window.ORBIN || { products: [], phone: "201120019903" };
   var KEY = "orbin.cart.v1";
   var BY_SLUG = {};
   CFG.products.forEach(function (p) { BY_SLUG[p.slug] = p; });
