@@ -161,6 +161,90 @@ window.ORBIN = {
    "price": 610,
    "image": "assets/img/acrylic-board-1.webp",
    "url": "products/acrylic-board/"
+  },
+  {
+   "slug": "face-massager",
+   "name": "جهاز مساج ونحت الوجه الإلكتروني",
+   "price": 890,
+   "image": "assets/img/face-massager-1.webp",
+   "url": "products/face-massager/"
+  },
+  {
+   "slug": "hidden-camera-detector",
+   "name": "جهاز كشف الكاميرات المخفية",
+   "price": 890,
+   "image": "assets/img/hidden-camera-detector-1.webp",
+   "url": "products/hidden-camera-detector/"
+  },
+  {
+   "slug": "walkie-talkie-kids",
+   "name": "طقم لعبة واكي توكي تواصل فيديو للأطفال (قطعتين)",
+   "price": 1250,
+   "image": "assets/img/walkie-talkie-kids-1.webp",
+   "url": "products/walkie-talkie-kids/"
+  },
+  {
+   "slug": "power-bank-10000",
+   "name": "باور بانك 10000 اسود",
+   "price": 750,
+   "image": "assets/img/power-bank-10000-1.webp",
+   "url": "products/power-bank-10000/"
+  },
+  {
+   "slug": "water-flosser",
+   "name": "جهاز خيط الأسنان المائي",
+   "price": 690,
+   "image": "assets/img/water-flosser-1.webp",
+   "url": "products/water-flosser/"
+  },
+  {
+   "slug": "electric-peeler",
+   "name": "ماكينة تقشير كهربائية 50 وات بشفرة من الفولاذ المقاوم للصدأ 20 سم",
+   "price": 480,
+   "image": "assets/img/electric-peeler-1.webp",
+   "url": "products/electric-peeler/"
+  },
+  {
+   "slug": "car-care-kit",
+   "name": "مجموعة العناية بالسيارة",
+   "price": 660,
+   "image": "assets/img/car-care-kit-1.webp",
+   "url": "products/car-care-kit/"
+  },
+  {
+   "slug": "portable-vacuum-car",
+   "name": "عرض المكنسة المحمولة شفط و طرد + قطعتين مزيل خدوش السيارات",
+   "price": 590,
+   "image": "assets/img/portable-vacuum-car-1.webp",
+   "url": "products/portable-vacuum-car/"
+  },
+  {
+   "slug": "wardrobe-shoes-rack",
+   "name": "عرض دولاب 3 ضلفة عملي بغطاء الحديث + جزامه 7 دور - بلاستيك",
+   "price": 1090,
+   "image": "assets/img/wardrobe-shoes-rack-1.webp",
+   "url": "products/wardrobe-shoes-rack/"
+  },
+  {
+   "slug": "callus-gel",
+   "name": "جل مزيل الجلد الميت والكالو 250مل",
+   "price": 460,
+   "image": "assets/img/callus-gel-1.webp",
+   "url": "products/callus-gel/"
+  },
+  {
+   "slug": "car-seat-cover",
+   "name": "فرش كراسي السيارة",
+   "price": 760,
+   "image": "assets/img/car-seat-cover-1.webp",
+   "url": "products/car-seat-cover/"
+  },
+  {
+   "slug": "car-kids-tray",
+   "name": "ترابيزة سفر للأطفال داخل السيارة",
+   "price": 940,
+   "image": "assets/img/car-kids-tray-1.webp",
+   "url": "products/car-kids-tray/"
   }
  ]
 };
