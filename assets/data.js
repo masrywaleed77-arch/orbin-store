@@ -112,6 +112,55 @@ window.ORBIN = {
    "price": 360,
    "image": "assets/img/slim-vest-1.webp",
    "url": "products/slim-vest/"
+  },
+  {
+   "slug": "massage-roller",
+   "name": "رولر مساج مرن للسيلوليت ونحت الجسم",
+   "price": 490,
+   "image": "assets/img/massage-roller-1.webp",
+   "url": "products/massage-roller/"
+  },
+  {
+   "slug": "pliers-set",
+   "name": "طقم زرادية 5 في 1 برؤوس قابلة للتبديل",
+   "price": 775,
+   "image": "assets/img/pliers-set-1.webp",
+   "url": "products/pliers-set/"
+  },
+  {
+   "slug": "spin-mop",
+   "name": "مساحة سهلة العصر",
+   "price": 133,
+   "image": "assets/img/spin-mop-1.webp",
+   "url": "products/spin-mop/"
+  },
+  {
+   "slug": "ac-cleaner",
+   "name": "عرض 3 قطع Cool Clean منظف تكييف السيارة والمنزل",
+   "price": 545,
+   "image": "assets/img/ac-cleaner-1.webp",
+   "url": "products/ac-cleaner/"
+  },
+  {
+   "slug": "gel-blaster",
+   "name": "مسدس جيل USB",
+   "price": 585,
+   "image": "assets/img/gel-blaster-1.webp",
+   "url": "products/gel-blaster/"
+  },
+  {
+   "slug": "mosquito-screen",
+   "name": "مانع ناموس للشباك 130×150",
+   "price": 307,
+   "image": "assets/img/mosquito-screen-1.webp",
+   "url": "products/mosquito-screen/"
+  },
+  {
+   "slug": "acrylic-board",
+   "name": "عرض قطعتين لوح أكريليك مع ضوء",
+   "price": 610,
+   "image": "assets/img/acrylic-board-1.webp",
+   "url": "products/acrylic-board/"
   }
  ]
 };
