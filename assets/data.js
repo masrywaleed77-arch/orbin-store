@@ -45,7 +45,7 @@ window.ORBIN = {
   },
   {
    "slug": "car-display",
-   "name": "شاشة عرض سمارت بالابلكيشن للسيارة + 1 سنة ضمان",
+   "name": "شاشة عرض سمارت بالابليكشن للسيارة",
    "price": 1260,
    "image": "assets/img/car-display-1.webp",
    "url": "products/car-display/"
