@@ -86,13 +86,6 @@ window.ORBIN = {
    "url": "products/borescope/"
   },
   {
-   "slug": "beach-tennis",
-   "name": "مضارب تنس شاطئي ملونة مع كرة",
-   "price": 293,
-   "image": "assets/img/beach-tennis-1.webp",
-   "url": "products/beach-tennis/"
-  },
-  {
    "slug": "resistance-bands",
    "name": "أحزمة مقاومة للياقة 11 قطعة",
    "price": 490,
