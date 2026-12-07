@@ -95,7 +95,7 @@ window.ORBIN = {
   {
    "slug": "resistance-bands",
    "name": "أحزمة مقاومة للياقة 11 قطعة",
-   "price": 415,
+   "price": 490,
    "image": "assets/img/resistance-bands-1.webp",
    "url": "products/resistance-bands/"
   },
@@ -109,14 +109,14 @@ window.ORBIN = {
   {
    "slug": "slim-vest",
    "name": "فيست رياضي للتخسيس",
-   "price": 360,
+   "price": 470,
    "image": "assets/img/slim-vest-1.webp",
    "url": "products/slim-vest/"
   },
   {
    "slug": "massage-roller",
    "name": "رولر مساج مرن للسيلوليت ونحت الجسم",
-   "price": 490,
+   "price": 510,
    "image": "assets/img/massage-roller-1.webp",
    "url": "products/massage-roller/"
   },
@@ -130,7 +130,7 @@ window.ORBIN = {
   {
    "slug": "spin-mop",
    "name": "مساحة سهلة العصر",
-   "price": 133,
+   "price": 330,
    "image": "assets/img/spin-mop-1.webp",
    "url": "products/spin-mop/"
   },
