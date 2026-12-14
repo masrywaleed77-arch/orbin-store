@@ -346,5 +346,15 @@
     if (dirty) writeCart(cart);
   }
 
-  paintBadges();
+    if (UNAVAILABLE.length) {
+    var shown = all("article.card").length;
+    var words = {1: "منتج واحد", 2: "منتجين", 3: "تلات منتجات", 4: "أربع منتجات", 5: "خمس منتجات", 6: "ست منتجات"};
+    var word = words[shown] || (shown + " منتجات");
+    var cEl = el(".count");
+    if (cEl) cEl.textContent = shown + " منتجات";
+    all("p").forEach(function (p) {
+      if (p.textContent.indexOf("مختارة، بسعر واضح") !== -1) p.textContent = word + " مختارة، بسعر واضح، والدفع عند الاستلام وتوصيل لكل المحافظات.";
+    });
+  }
+paintBadges();
 })();
