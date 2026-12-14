@@ -117,7 +117,7 @@ window.ORBIN = {
    "slug": "pliers-set",
    "name": "طقم زرادية 5 في 1 برؤوس قابلة للتبديل",
    "price": 775,
-   "image": "assets/img/pliers-set-1.webp",
+   "image": "assets/img/pliers-set-2.svg",
    "url": "products/pliers-set/"
   },
   {
