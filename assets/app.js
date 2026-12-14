@@ -309,5 +309,42 @@
     document.addEventListener("orbin:cart", renderSummary);
   }
 
+  /* ---------- availability gate (products the supplier cannot ship) ---------- */
+  var UNAVAILABLE = ["blender-bag", "projector"];
+  if (UNAVAILABLE.length) {
+    var isUn = function (slug) { return UNAVAILABLE.indexOf(slug) !== -1; };
+    all("article.card, .hero-shot").forEach(function (node) {
+      var hit = UNAVAILABLE.some(function (s) {
+        return !!node.querySelector('a[href*="/products/' + s + '/"]') ||
+               !!node.querySelector('[data-add="' + s + '"]');
+      });
+      if (hit && node.parentNode) node.parentNode.removeChild(node);
+    });
+    all("[data-add], [data-order-now]").forEach(function (b) {
+      var sl = b.getAttribute("data-add") || b.getAttribute("data-order-now");
+      if (isUn(sl) && b.parentNode) b.parentNode.removeChild(b);
+    });
+    all('a[href*="/products/"]').forEach(function (a) {
+      UNAVAILABLE.forEach(function (s) {
+        if (a.getAttribute("href").indexOf("/products/" + s + "/") !== -1 && a.parentNode) a.parentNode.removeChild(a);
+      });
+    });
+    var m = location.pathname.match(/\/products\/([^\/]+)\//);
+    if (m && isUn(m[1])) {
+      var buy = el(".p-buy"); if (buy) buy.parentNode.removeChild(buy);
+      var pr = el(".p-price"); if (pr) pr.parentNode.removeChild(pr);
+      var h1 = el(".p-info h1");
+      if (h1 && h1.parentNode) {
+        var note = document.createElement("div");
+        note.setAttribute("style", "margin:14px 0;padding:14px 16px;border:1px solid #DEAB42;background:#FAF7F1;border-radius:12px;font-weight:700;color:#10203A");
+        note.textContent = "المنتج غير متوفر حالياً. شوف باقي المنتجات المتاحة.";
+        h1.parentNode.insertBefore(note, h1.nextSibling);
+      }
+    }
+    var cart = readCart(), dirty = false;
+    Object.keys(cart).forEach(function (k) { if (isUn(k)) { delete cart[k]; dirty = true; } });
+    if (dirty) writeCart(cart);
+  }
+
   paintBadges();
 })();
