@@ -75,7 +75,7 @@ window.ORBIN = {
    "slug": "game-stick",
    "name": "Game Stick PRO 4K + حامل موبايل",
    "price": 1000,
-   "image": "assets/img/game-stick-1.webp",
+   "image": "assets/img/game-stick-2.svg",
    "url": "products/game-stick/"
   },
   {
@@ -110,7 +110,7 @@ window.ORBIN = {
    "slug": "massage-roller",
    "name": "رولر مساج مرن للسيلوليت ونحت الجسم",
    "price": 510,
-   "image": "assets/img/massage-roller-1.webp",
+   "image": "assets/img/massage-roller-2.svg",
    "url": "products/massage-roller/"
   },
   {
@@ -138,7 +138,7 @@ window.ORBIN = {
    "slug": "gel-blaster",
    "name": "مسدس جيل USB",
    "price": 585,
-   "image": "assets/img/gel-blaster-1.webp",
+   "image": "assets/img/gel-blaster-2.svg",
    "url": "products/gel-blaster/"
   },
   {
