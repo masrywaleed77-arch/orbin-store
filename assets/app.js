@@ -310,7 +310,7 @@
   }
 
   /* ---------- availability gate (products the supplier cannot ship) ---------- */
-  var UNAVAILABLE = ["blender-bag", "projector"];
+  var UNAVAILABLE = ["blender-bag", "projector", "carpet-set", "corner-carpet", "mop-corner", "ab-wheel", "ac-cleaner", "acrylic-board", "car-care-kit", "drill-set", "portable-vacuum-car", "callus-gel", "borescope", "game-stick", "water-flosser", "wardrobe-shoes-rack"];
   if (UNAVAILABLE.length) {
     var isUn = function (slug) { return UNAVAILABLE.indexOf(slug) !== -1; };
     all("article.card, .hero-shot").forEach(function (node) {
