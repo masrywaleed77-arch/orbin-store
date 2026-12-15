@@ -124,7 +124,7 @@ window.ORBIN = {
    "slug": "spin-mop",
    "name": "مساحة سهلة العصر",
    "price": 330,
-   "image": "assets/img/spin-mop-1.webp",
+   "image": "assets/img/spin-mop-1.svg",
    "url": "products/spin-mop/"
   },
   {
