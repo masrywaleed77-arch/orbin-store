@@ -259,6 +259,13 @@ window.ORBIN = {
    "price": 450,
    "image": "assets/img/shower-head-1.svg",
    "url": "products/shower-head/"
+  },
+  {
+   "slug": "bubble-gun",
+   "name": "مسدس فقاعات بازوكا كهربائي 40 فتحة + زجاجتين سائل فقاعات (وردي)",
+   "price": 291,
+   "image": "assets/img/bubble-gun-1.svg",
+   "url": "products/bubble-gun/"
   }
  ]
 };
