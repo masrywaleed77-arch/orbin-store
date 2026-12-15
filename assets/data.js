@@ -47,7 +47,7 @@ window.ORBIN = {
    "slug": "car-display",
    "name": "شاشة عرض سمارت بالابليكشن للسيارة",
    "price": 1260,
-   "image": "assets/img/car-display-1.webp",
+   "image": "assets/img/car-display-1.svg",
    "url": "products/car-display/"
   },
   {
