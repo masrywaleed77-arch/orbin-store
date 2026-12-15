@@ -238,6 +238,13 @@ window.ORBIN = {
    "price": 940,
    "image": "assets/img/car-kids-tray-1.webp",
    "url": "products/car-kids-tray/"
+  },
+  {
+   "slug": "kitchen-5in1",
+   "name": "جهاز مطبخ كهربائي محمول متعدد الوظائف 5 في 1",
+   "price": 590,
+   "image": "assets/img/kitchen-5in1-1.svg",
+   "url": "products/kitchen-5in1/"
   }
  ]
 };
