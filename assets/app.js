@@ -356,5 +356,44 @@
       if (p.textContent.indexOf("مختارة، بسعر واضح") !== -1) p.textContent = word + " مختارة، بسعر واضح، والدفع عند الاستلام وتوصيل لكل المحافظات.";
     });
   }
+  /* ---------- tidy supplier metadata in the product description ---------- */
+  (function () {
+    var d = el(".p-desc"); if (!d) return;
+    var h1 = el(".p-info h1"); var name = h1 ? h1.textContent.trim() : "";
+    var raw = d.textContent.replace(/\s+/g, " ").trim();
+    var labels = ["اسم المنتج", "اسم الماركة", "الماركة", "الموديل", "النوع", "الكمية", "الخامة", "الجنس", "اللون", "بلد الصنع", "المكونات"];
+    var re = new RegExp("(" + labels.join("|") + ")\\s*:?\\s*", "g");
+    var parts = [], m, last = null, lastIdx = 0, first = -1;
+    while ((m = re.exec(raw))) {
+      if (first < 0) first = m.index;
+      if (last) parts.push({ label: last, value: raw.slice(lastIdx, m.index).trim() });
+      last = m[1]; lastIdx = re.lastIndex;
+    }
+    if (!parts.length) return;
+    parts.push({ label: last, value: raw.slice(lastIdx).trim() });
+    var prefix = first > 0 ? raw.slice(0, first).trim() : "";
+    var norm = function (s) { return s.replace(/[إأآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه").replace(/[^\w\u0600-\u06FF\s]/g, " ").replace(/\s+/g, " ").trim(); };
+    var nameWords = norm(name).split(" ").filter(function (w) { return w.length > 2; });
+    var repeatsName = function (val) {
+      var ws = norm(val).split(" ").filter(function (w) { return w.length > 2; });
+      if (!ws.length) return true;
+      var hit = ws.filter(function (w) { return nameWords.indexOf(w) !== -1; }).length;
+      return hit / ws.length >= 0.6;
+    };
+    var keep = [];
+    parts.forEach(function (p) {
+      var val = p.value;
+      if (p.label === "اسم الماركة" || p.label === "الماركة") {
+        if (!val || /^generic$/i.test(val) || /^(غير محدد|فارغ|-)$/.test(val)) return;
+      }
+      if (p.label === "اسم المنتج" && repeatsName(val)) return;
+      if (p.label === "النوع" && repeatsName(val)) return;
+      if (!val) return;
+      keep.push(p.label + ": " + val);
+    });
+    var out = (prefix ? [prefix] : []).concat(keep).join(" · ").trim();
+    if (out) d.textContent = out;
+    else if (d.parentNode) d.parentNode.removeChild(d);
+  })();
 paintBadges();
 })();
