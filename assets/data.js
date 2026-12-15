@@ -145,7 +145,7 @@ window.ORBIN = {
    "slug": "mosquito-screen",
    "name": "مانع ناموس للشباك 130×150",
    "price": 307,
-   "image": "assets/img/mosquito-screen-1.svg",
+   "image": "assets/img/mosquito-screen-1.webp",
    "url": "products/mosquito-screen/"
   },
   {
