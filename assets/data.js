@@ -194,7 +194,7 @@ window.ORBIN = {
    "slug": "electric-peeler",
    "name": "ماكينة تقشير كهربائية 50 وات بشفرة من الفولاذ المقاوم للصدأ 20 سم",
    "price": 498,
-   "image": "assets/img/electric-peeler-1.svg",
+   "image": "assets/img/electric-peeler-1.webp",
    "url": "products/electric-peeler/"
   },
   {
