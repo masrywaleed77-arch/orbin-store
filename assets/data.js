@@ -229,7 +229,7 @@ window.ORBIN = {
    "slug": "car-seat-cover",
    "name": "فرش كراسي السيارة",
    "price": 760,
-   "image": "assets/img/car-seat-cover-1.webp",
+   "image": "assets/img/car-seat-cover-1.svg",
    "url": "products/car-seat-cover/"
   },
   {
