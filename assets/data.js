@@ -252,6 +252,13 @@ window.ORBIN = {
    "price": 460,
    "image": "assets/img/tap-filter-1.svg",
    "url": "products/tap-filter/"
+  },
+  {
+   "slug": "shower-head",
+   "name": "دش حنفية 2 في 1 الحديث",
+   "price": 450,
+   "image": "assets/img/shower-head-1.svg",
+   "url": "products/shower-head/"
   }
  ]
 };
