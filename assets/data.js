@@ -236,7 +236,7 @@ window.ORBIN = {
    "slug": "car-kids-tray",
    "name": "ترابيزة سفر للأطفال داخل السيارة",
    "price": 940,
-   "image": "assets/img/car-kids-tray-1.webp",
+   "image": "assets/img/car-kids-tray-1.svg",
    "url": "products/car-kids-tray/"
   },
   {
