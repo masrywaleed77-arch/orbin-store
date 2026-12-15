@@ -166,7 +166,7 @@ window.ORBIN = {
    "slug": "hidden-camera-detector",
    "name": "جهاز كشف الكاميرات المخفية",
    "price": 890,
-   "image": "assets/img/hidden-camera-detector-1.webp",
+   "image": "assets/img/hidden-camera-detector-1.svg",
    "url": "products/hidden-camera-detector/"
   },
   {
