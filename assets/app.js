@@ -391,7 +391,7 @@
       if (!val) return;
       keep.push(p.label + ": " + val);
     });
-    var out = (prefix ? [prefix] : []).concat(keep).join(" · ").trim();
+    var out = (prefix ? [prefix] : []).concat(keep).join(" · ").replace(/#[^\s·]+/g, "").replace(/\s+/g, " ").replace(/[·\s]+$/, "").trim();
     if (out) d.textContent = out;
     else if (d.parentNode) d.parentNode.removeChild(d);
   })();
