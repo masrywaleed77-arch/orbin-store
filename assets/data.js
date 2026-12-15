@@ -159,7 +159,7 @@ window.ORBIN = {
    "slug": "face-massager",
    "name": "جهاز مساج ونحت الوجه الإلكتروني",
    "price": 890,
-   "image": "assets/img/face-massager-1.webp",
+   "image": "assets/img/face-massager-1.svg",
    "url": "products/face-massager/"
   },
   {
