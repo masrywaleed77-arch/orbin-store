@@ -245,6 +245,13 @@ window.ORBIN = {
    "price": 590,
    "image": "assets/img/kitchen-5in1-1.svg",
    "url": "products/kitchen-5in1/"
+  },
+  {
+   "slug": "tap-filter",
+   "name": "فلتر حنفية سهل التركيب",
+   "price": 460,
+   "image": "assets/img/tap-filter-1.svg",
+   "url": "products/tap-filter/"
   }
  ]
 };
