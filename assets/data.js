@@ -180,7 +180,7 @@ window.ORBIN = {
    "slug": "power-bank-10000",
    "name": "باور بانك 10000 اسود",
    "price": 750,
-   "image": "assets/img/power-bank-10000-1.webp",
+   "image": "assets/img/power-bank-10000-1.svg",
    "url": "products/power-bank-10000/"
   },
   {
