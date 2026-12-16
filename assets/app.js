@@ -356,7 +356,29 @@
       if (p.textContent.indexOf("مختارة، بسعر واضح") !== -1) p.textContent = word + " مختارة، بسعر واضح، والدفع عند الاستلام وتوصيل لكل المحافظات.";
     });
   }
-  /* ---------- tidy supplier metadata in the product description ---------- */
+    /* ---------- all products grid (one source: data.js + UNAVAILABLE) ---------- */
+  (function () {
+    var grid = el("#all-grid");
+    if (!grid || !window.ORBIN || !window.ORBIN.products) return;
+    var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); };
+    var items = window.ORBIN.products.filter(function (p) { return UNAVAILABLE.indexOf(p.slug) === -1; });
+    grid.innerHTML = items.map(function (p) {
+      var name = String(p.name).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      return '<article class="card">' +
+        '<a class="card-media" href="' + p.url + '" aria-label="' + name + '">' +
+        '<img src="' + p.image + '" alt="' + name + '" width="600" height="600" loading="lazy" decoding="async">' +
+        '</a>' +
+        '<div class="card-body">' +
+        '<h3><a href="' + p.url + '">' + p.name + '</a></h3>' +
+        '<div class="card-price"><span class="amount">' + fmt(p.price) + '</span><span class="cur">ج.م</span></div>' +
+        '<div class="card-actions"><button class="btn btn-gold add-to-cart" type="button" data-add="' + p.slug + '" data-cart-href="cart.html">أضف للسلة</button></div>' +
+        '</div></article>';
+    }).join("");
+    var cEl = el("[data-all-count]");
+    if (cEl) cEl.textContent = items.length + " منتجات";
+  })();
+
+/* ---------- tidy supplier metadata in the product description ---------- */
   (function () {
     var d = el(".p-desc"); if (!d) return;
     var h1 = el(".p-info h1"); var name = h1 ? h1.textContent.trim() : "";
