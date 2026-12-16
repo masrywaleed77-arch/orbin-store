@@ -376,6 +376,8 @@
     }).join("");
     var cEl = el("[data-all-count]");
     if (cEl) cEl.textContent = items.length + " منتجات";
+    var lead = el("[data-all-lead]");
+    if (lead) lead.textContent = items.length + " منتج متاح للطلب دلوقتي، بسعر واضح، والدفع عند الاستلام وتوصيل لكل المحافظات.";
   })();
 
 /* ---------- tidy supplier metadata in the product description ---------- */
