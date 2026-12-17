@@ -17,6 +17,16 @@
 <link rel="preload" href="assets/fonts/tajawal-800-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/style.css">
+<style>
+.checkout-actions{display:grid;gap:10px;margin-top:16px}
+.checkout-actions .hint,.checkout-actions p{margin:0}
+.checkout-actions .btn:disabled{opacity:.55;cursor:not-allowed}
+#order-reference{font-weight:700;font-size:13px;margin:10px 0 0}
+#order-reference bdi{white-space:nowrap}
+#checkout-message{margin-top:0}
+#checkout-message textarea{display:block}
+@media (min-width:900px){.checkout{grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr)}.checkout-review{position:sticky;top:78px}}
+</style>
 
 </head>
 <body class="no-float">
@@ -38,7 +48,7 @@
 </div></header>
 
 <div class="wrap">
-  <div class="page-head"><h1>إتمام الأوردر</h1><p>اكتب بياناتك، والأوردر بيتبعت على واتساب في رسالة جاهزة.</p></div>
+  <div class="page-head"><h1>إتمام الأوردر</h1><p>اكتب بيانات التوصيل وراجع الطلب قبل ما تبعته على واتساب.</p></div>
   <div class="checkout" id="checkout-root">
     <form class="form-card" id="order-form" novalidate>
       <h2>بيانات التوصيل</h2>
@@ -98,20 +108,24 @@
         <label for="f-notes">ملاحظات (اختياري)</label>
         <input id="f-notes" name="notes" type="text" placeholder="أي حاجة تحب تقولها عن الأوردر">
       </div>
-      <button class="btn btn-gold btn-block" id="send-whatsapp" type="submit">ابعت الأوردر على واتساب</button>
-      <div class="wa-fallback" id="wa-fallback">
-        <p class="hint" style="margin:14px 0 8px">لو الواتساب مفتحش عندك، انسخ الرسالة دي وابعتها على واتساب 01120019903:</p>
-        <textarea id="wa-text" readonly></textarea>
-        <div class="copy-row">
-          <button class="btn btn-line btn-sm" id="copy-order" type="button">انسخ الرسالة</button>
-          <a class="btn btn-navy btn-sm" href="https://wa.me/201120019903" target="_blank" rel="noopener">افتح واتساب</a>
+    </form>
+    <section class="form-card checkout-review" aria-labelledby="checkout-review-title">
+      <h2 id="checkout-review-title">ملخص الأوردر</h2>
+      <div id="checkout-summary"></div>
+      <div id="shipping-quote" hidden></div>
+      <p id="order-reference" hidden>رقم مرجع الطلب: <bdi id="order-reference-value" dir="ltr"></bdi></p>
+      <div class="checkout-actions">
+        <p class="hint" id="shipping-before-send">الشحن بيتحدد على المكالمة قبل إرسال الشحنة.</p>
+        <button class="btn btn-gold btn-block" id="send-whatsapp" type="submit" form="order-form" aria-describedby="shipping-before-send wa-instructions" disabled>أرسل الطلب على واتساب</button>
+        <p class="hint" id="wa-instructions">هيتفتح واتساب، دوس إرسال عشان طلبك يوصلنا.</p>
+        <button class="btn btn-line btn-block" id="copy-order" type="button" disabled>انسخ الطلب</button>
+        <p class="hint" id="order-status" role="status"></p>
+        <div class="wa-fallback" id="checkout-message">
+          <label class="hint" for="wa-text">لو النسخ ما اشتغلش، انسخ النص ده وابعت الطلب من محادثة أوربين على واتساب.</label>
+          <textarea id="wa-text" readonly></textarea>
         </div>
       </div>
-    </form>
-    <aside class="summary">
-      <h2>ملخص الأوردر</h2>
-      <div id="checkout-summary"></div>
-    </aside>
+    </section>
   </div>
 </div>
 <footer class="site-footer"><div class="wrap">
@@ -144,5 +158,5 @@
 </div></footer>
 <div class="toast" id="toast" aria-live="polite"></div>
 <script src="assets/data.js"></script>
-<script src="assets/app.js"></script>
+<script src="assets/app.js?v=checkout-1"></script>
 </body></html>

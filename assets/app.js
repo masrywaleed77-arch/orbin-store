@@ -55,11 +55,33 @@
   /* ---------- header badge ---------- */
   function paintBadges() {
     var n = cartCount();
+    updateBuyLinks();
     all("[data-cart-count]").forEach(function (node) {
       node.textContent = n > 99 ? "99+" : String(n);
       node.setAttribute("data-empty", n === 0 ? "true" : "false");
     });
   }
+
+  function updateBuyLinks() {
+    var cart = readCart();
+    all("a[data-order-now]").forEach(function (link) {
+      var slug = link.getAttribute("data-order-now");
+      var buy = link.closest(".p-buy");
+      var add = buy && el("[data-add]", buy);
+      if (!add) return;
+      if (!link.dataset.checkoutHref) link.dataset.checkoutHref = link.getAttribute("href");
+      var inCart = !!cart[slug];
+      link.textContent = inCart ? "كمّل الطلب" : "اطلب الآن";
+      link.href = inCart ? add.getAttribute("data-cart-href") : link.dataset.checkoutHref;
+      link.classList.toggle("btn-gold", inCart);
+      link.classList.toggle("btn-navy", !inCart);
+      add.classList.toggle("btn-gold", !inCart);
+      add.classList.toggle("btn-navy", inCart);
+      add.textContent = inCart ? "أضف كمية" : "أضف للسلة";
+    });
+  }
+  window.addEventListener("pageshow", paintBadges);
+  window.addEventListener("storage", function (ev) { if (!ev.key || ev.key === KEY) paintBadges(); });
 
   /* ---------- toast ---------- */
   var toastTimer = null;
@@ -78,7 +100,7 @@
     if (btn) {
       ev.preventDefault();
       var slug = btn.getAttribute("data-add");
-      var qtyNode = btn.getAttribute("data-qty-from") ? el(btn.getAttribute("data-qty-from")) : null;
+      var qtyNode = btn.getAttribute("data-qty-from") ? document.getElementById(btn.getAttribute("data-qty-from")) : null;
       var qty = qtyNode ? Math.max(1, parseInt(qtyNode.value, 10) || 1) : 1;
       addToCart(slug, qty);
       var name = BY_SLUG[slug] ? BY_SLUG[slug].name : "المنتج";
@@ -101,8 +123,15 @@
     var orderNow = ev.target.closest("[data-order-now]");
     if (orderNow) {
       var slugNow = orderNow.getAttribute("data-order-now");
+      if (readCart()[slugNow]) {
+        updateBuyLinks();
+        return;
+      }
+      var checkoutHref = orderNow.dataset.checkoutHref || orderNow.href;
       var qtyInput = el("#p-qty");
+      ev.preventDefault();
       addToCart(slugNow, qtyInput ? Math.max(1, parseInt(qtyInput.value, 10) || 1) : 1);
+      location.assign(checkoutHref);
       return;
     }
 
@@ -178,8 +207,7 @@
         '<aside class="summary">' +
         "<h2>ملخص الأوردر</h2>" +
         '<div class="sum-row"><span>عدد القطع</span><b>' + count + "</b></div>" +
-        '<div class="sum-row"><span>إجمالي المنتجات</span><b>' + money(total) + " ج.م</b></div>" +
-        '<div class="sum-row sum-row--total"><span>الإجمالي</span><b>' + money(total) + " ج.م</b></div>" +
+        '<div class="sum-row sum-row--total"><span>إجمالي المنتجات (بدون الشحن)</span><b>' + money(total) + " ج.م</b></div>" +
         '<p class="note">الشحن مش محسوب هنا. السعر النهائي شامل الشحن بيتأكد معاك في مكالمة التأكيد قبل ما الأوردر يطلع.</p>' +
         '<a class="btn btn-gold btn-block" href="checkout.html">كمّل الأوردر</a>' +
         '<a class="link-muted" href="index.html#products">أكمل تسوق</a>' +
@@ -195,8 +223,37 @@
     var form = el("#order-form");
     var summaryBox = el("#checkout-summary");
     var waBtn = el("#send-whatsapp");
-    var fallback = el("#wa-fallback");
+    var fallback = el("#checkout-message") || el("#wa-fallback");
     var waText = el("#wa-text");
+    var copyBtn = el("#copy-order");
+    var refBox = el("#order-reference");
+    var refValue = el("#order-reference-value");
+    var statusBox = el("#order-status");
+    var orderRef;
+    var cartSignature;
+
+    function setStatus(text) {
+      if (statusBox) statusBox.textContent = text;
+      else toast(text);
+    }
+
+    function referenceFor(cart) {
+      var signature = JSON.stringify(Object.keys(cart).sort().map(function(k) { return [k, cart[k]]; }));
+      if (!orderRef || signature !== cartSignature) {
+        var saved;
+        try { saved = JSON.parse(sessionStorage.getItem("orbin.order-ref.v1")); } catch (e) {}
+        if (saved && saved.cart === signature && /^ORB-\d{4}-[A-Z0-9]{4}$/.test(saved.ref)) {
+          orderRef = saved.ref;
+        } else {
+          var date = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", day: "2-digit", month: "2-digit" }).format(new Date()).replace(/\D/g, "");
+          var random = window.crypto && window.crypto.getRandomValues ? window.crypto.getRandomValues(new Uint32Array(1))[0] : Math.floor(Math.random() * 0x100000000);
+          orderRef = "ORB-" + date + "-" + (random % 1679616).toString(36).toUpperCase().padStart(4, "0");
+          try { sessionStorage.setItem("orbin.order-ref.v1", JSON.stringify({cart: signature, ref: orderRef})); } catch (e) {}
+        }
+        cartSignature = signature;
+      }
+      return orderRef;
+    }
 
     var renderSummary = function () {
       var cart = readCart();
@@ -204,9 +261,19 @@
       if (!slugs.length) {
         summaryBox.innerHTML = '<p class="hint">السلة فاضية. ارجع للمنتجات وضيف اللي تحبه الأول.</p><a class="btn btn-line btn-block" href="index.html#products">اتفرج على المنتجات</a>';
         if (waBtn) waBtn.disabled = true;
+        if (copyBtn) copyBtn.disabled = true;
+        if (refBox) refBox.hidden = true;
+        if (fallback) fallback.removeAttribute("data-open");
+        if (waText) waText.value = "";
+        orderRef = cartSignature = null;
+        try { sessionStorage.removeItem("orbin.order-ref.v1"); } catch (e) {}
         return false;
       }
       if (waBtn) waBtn.disabled = false;
+      if (copyBtn) copyBtn.disabled = false;
+      var ref = referenceFor(cart);
+      if (refValue) refValue.textContent = ref;
+      if (refBox) refBox.hidden = false;
       var items = slugs.map(function (slug) {
         var p = BY_SLUG[slug], q = cart[slug];
         return (
@@ -220,8 +287,7 @@
       summaryBox.innerHTML =
         '<ul class="order-mini">' + items + "</ul>" +
         '<div class="sum-row"><span>عدد القطع</span><b>' + cartCount(cart) + "</b></div>" +
-        '<div class="sum-row sum-row--total"><span>الإجمالي</span><b>' + money(total) + " ج.م</b></div>" +
-        '<p class="note">الشحن بيتحدد معاك في مكالمة التأكيد، والسعر النهائي شامل الشحن بيتأكد ساعتها.</p>' +
+        '<div class="sum-row sum-row--total"><span>إجمالي المنتجات (بدون الشحن)</span><b>' + money(total) + " ج.م</b></div>" +
         '<div class="pay-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg><span>الدفع عند الاستلام: بتدفع للمندوب وقت التسليم.</span></div>';
       return true;
     };
@@ -258,7 +324,7 @@
     var buildMessage = function () {
       var cart = readCart();
       var slugs = Object.keys(cart);
-      var lines = ["أوردر جديد من موقع أوربين", ""];
+      var lines = ["رقم مرجع الطلب: " + referenceFor(cart), "أوردر جديد من موقع أوربين", ""];
       lines.push("الاسم: " + (el("#f-name").value || "").trim());
       lines.push("الموبايل: " + (el("#f-phone").value || "").trim());
       lines.push("المحافظة: " + (el("#f-gov").value || ""));
@@ -270,43 +336,76 @@
         var p = BY_SLUG[slug], q = cart[slug];
         lines.push((i + 1) + ") " + p.name + " × " + q + " = " + money(p.price * q) + " ج.م");
       });
-      lines.push("", "الإجمالي: " + money(cartTotal(cart)) + " ج.م");
+      lines.push("", "إجمالي المنتجات (بدون الشحن): " + money(cartTotal(cart)) + " ج.م");
+      lines.push("الشحن بيتحدد على المكالمة قبل إرسال الشحنة.");
       lines.push("الدفع عند الاستلام");
       return lines.join("\n");
     };
 
+    function prepareMessage() {
+      if (!renderSummary() || !validate()) return null;
+      var message = buildMessage();
+      waText.value = message;
+      return message;
+    }
+
+    function clearPreparedMessage() {
+      waText.value = "";
+      if (fallback) fallback.removeAttribute("data-open");
+      setStatus("");
+    }
+
     if (form) {
+      form.addEventListener("input", clearPreparedMessage);
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
-        if (!renderSummary()) { return; }
-        if (!validate()) { return; }
-        var msg = buildMessage();
-        waText.value = msg;
+        var msg = prepareMessage();
+        if (!msg) return;
         var url = "https://wa.me/" + CFG.phone + "?text=" + encodeURIComponent(msg);
-        var win = window.open(url, "_blank");
-        fallback.setAttribute("data-open", "true");
-        if (!win) { waText.focus(); waText.select && waText.select(); }
-        toast("لو الواتساب مفتحش، انسخ الأوردر من تحت وابعته.");
+        window.open(url, "_blank", "noopener");
+        setStatus("الطلب لسه ما اتبعتش: دوس إرسال في واتساب. لو ما فتحش، استخدم «انسخ الطلب».");
       });
     }
 
-    var copyBtn = el("#copy-order");
+    function manualCopy() {
+      fallback.setAttribute("data-open", "true");
+      waText.focus();
+      waText.select();
+      waText.setSelectionRange(0, waText.value.length);
+      try {
+        if (document.execCommand("copy")) {
+          setStatus("الطلب اتنسخ. افتح واتساب وابعته في محادثة أوربين.");
+          return;
+        }
+      } catch (e) {}
+      setStatus("انسخ النص الظاهر وابعته في محادثة أوربين على واتساب.");
+    }
+
     if (copyBtn) {
       copyBtn.addEventListener("click", function () {
-        waText.removeAttribute("readonly");
-        waText.select();
-        var done = false;
-        try { done = document.execCommand("copy"); } catch (e) { done = false; }
-        if (!done && navigator.clipboard) {
-          navigator.clipboard.writeText(waText.value).then(function () { toast("اتنسخ. ابعته على واتساب."); }, function () { toast("انسخ النص بإيدك وابعته على واتساب."); });
+        var msg = prepareMessage();
+        if (!msg) return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(function () {
+            setStatus("الطلب اتنسخ. افتح واتساب وابعته في محادثة أوربين.");
+          }, manualCopy);
         } else {
-          toast(done ? "اتنسخ. ابعته على واتساب." : "انسخ النص بإيدك وابعته على واتساب.");
+          manualCopy();
         }
       });
     }
 
+    var quote = el("#shipping-quote");
+    if (quote && fields.gov.node) {
+      var bindGovernorate = function () { quote.dataset.governorate = fields.gov.node.value; };
+      fields.gov.node.addEventListener("change", bindGovernorate);
+      bindGovernorate();
+    }
     renderSummary();
-    document.addEventListener("orbin:cart", renderSummary);
+    document.addEventListener("orbin:cart", function () {
+      clearPreparedMessage();
+      renderSummary();
+    });
   }
 
   /* ---------- availability gate (products the supplier cannot ship) ---------- */
