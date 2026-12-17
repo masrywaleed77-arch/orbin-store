@@ -99,6 +99,12 @@
           <span class="err">اختار المحافظة.</span>
         </div>
       </div>
+      <div class="field" id="shipping-area-field" hidden>
+        <label for="f-shipping-area">منطقة الشحن <span class="req">*</span></label>
+        <select id="f-shipping-area" name="shipping-area" aria-describedby="shipping-area-hint"></select>
+        <small class="hint" id="shipping-area-hint">الجدول محدد سعر مختلف لبعض المناطق. اختار منطقتك عشان تحسب الإجمالي.</small>
+        <span class="err">اختار منطقة الشحن أو «مش متأكد».</span>
+      </div>
       <div class="field">
         <label for="f-address">العنوان بالتفصيل <span class="req">*</span></label>
         <textarea id="f-address" name="address" placeholder="المنطقة، الشارع، رقم العمارة، الدور، الشقة، وأي علامة مميزة" required></textarea>
@@ -111,11 +117,10 @@
     </form>
     <section class="form-card checkout-review" aria-labelledby="checkout-review-title">
       <h2 id="checkout-review-title">ملخص الأوردر</h2>
-      <div id="checkout-summary"></div>
-      <div id="shipping-quote" hidden></div>
+      <div id="checkout-summary" aria-live="polite"></div>
       <p id="order-reference" hidden>رقم مرجع الطلب: <bdi id="order-reference-value" dir="ltr"></bdi></p>
       <div class="checkout-actions">
-        <p class="hint" id="shipping-before-send">الشحن بيتحدد على المكالمة قبل إرسال الشحنة.</p>
+        <p class="hint" id="shipping-before-send">اختار المحافظة عشان يظهر سعر الشحن.</p>
         <button class="btn btn-gold btn-block" id="send-whatsapp" type="submit" form="order-form" aria-describedby="shipping-before-send wa-instructions" disabled>أرسل الطلب على واتساب</button>
         <p class="hint" id="wa-instructions">هيتفتح واتساب، دوس إرسال عشان طلبك يوصلنا.</p>
         <button class="btn btn-line btn-block" id="copy-order" type="button" disabled>انسخ الطلب</button>
@@ -158,5 +163,5 @@
 </div></footer>
 <div class="toast" id="toast" aria-live="polite"></div>
 <script src="assets/data.js"></script>
-<script src="assets/app.js?v=checkout-1"></script>
+<script src="assets/app.js?v=checkout-2"></script>
 </body></html>

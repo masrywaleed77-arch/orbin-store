@@ -229,7 +229,56 @@
     var refBox = el("#order-reference");
     var refValue = el("#order-reference-value");
     var statusBox = el("#order-status");
+    var shippingNote = el("#shipping-before-send");
+    var govInput = el("#f-gov");
+    var areaInput = el("#f-shipping-area");
+    var areaField = el("#shipping-area-field");
     var orderRef;
+    // Taager Egypt official shipping table, verified December 17, 2026:
+    // https://taager.com/eg/info  https://taager.com/media/info/shipping-info-2026.webp
+    var shippingRates = new Map([
+      ["القاهرة", 95], ["الجيزة", 95], ["الإسكندرية", 95],
+      ["البحيرة", 100], ["الدقهلية", 100], ["الشرقية", 100], ["الغربية", 100],
+      ["القليوبية", 100], ["الإسماعيلية", 100], ["السويس", 100], ["المنوفية", 100],
+      ["بورسعيد", 100], ["كفر الشيخ", 100], ["بني سويف", 100], ["دمياط", 100],
+      ["سوهاج", 105], ["أسيوط", 105], ["الفيوم", 105], ["أسوان", 105], ["قنا", 105],
+      ["المنيا", 105], ["مطروح", 105], ["الأقصر", 105], ["البحر الأحمر", 105]
+    ]);
+    var coast = {key: "north-coast", label: "الساحل الشمالي", fee: 105};
+    var specialAreas = new Map([
+      ["الإسكندرية", [coast]],
+      ["البحيرة", [{key: "wadi-natrun", label: "وادي النطرون", fee: 105}, coast]],
+      ["السويس", [{key: "ain-sokhna", label: "العين السخنة", fee: 105}]]
+    ]);
+    var selectedAreaGov;
+    function updateShippingArea() {
+      if (!areaInput || !areaField || !govInput) return;
+      var gov = govInput.value;
+      if (gov === selectedAreaGov) return;
+      selectedAreaGov = gov;
+      var areas = specialAreas.get(gov);
+      areaField.hidden = !areas;
+      areaInput.required = !!areas;
+      areaInput.disabled = !areas;
+      areaField.setAttribute("data-invalid", "false");
+      areaInput.replaceChildren();
+      if (!areas) return;
+      areaInput.add(new Option("اختار منطقة الشحن", ""));
+      areas.forEach(function (area) { areaInput.add(new Option(area.label, area.key)); });
+      areaInput.add(new Option("باقي مناطق المحافظة", "standard"));
+      areaInput.add(new Option("مش متأكد", "unknown"));
+    }
+    function shippingForSelection() {
+      var gov = govInput ? govInput.value : "";
+      var standard = shippingRates.get(gov);
+      var area = areaInput && !areaInput.disabled ? areaInput.value : "standard";
+      if (!gov) return {fee: null, detail: "اختار المحافظة عشان يظهر سعر الشحن."};
+      if (area === "") return {fee: null, detail: "اختار منطقة الشحن عشان يظهر السعر."};
+      if (area === "unknown" || typeof standard !== "number") return {fee: null, detail: "الشحن يتحدد على المكالمة"};
+      var match = (specialAreas.get(gov) || []).find(function (item) { return item.key === area; });
+      return match ? {fee: match.fee, area: match.label} : {fee: standard};
+    }
+
     var cartSignature;
 
     function setStatus(text) {
@@ -284,10 +333,15 @@
         );
       }).join("");
       var total = cartTotal(cart);
+      var shipping = shippingForSelection();
+      var hasShipping = typeof shipping.fee === "number";
+      if (shippingNote) shippingNote.textContent = hasShipping ? "ده الإجمالي اللي هتدفعه عند الاستلام." : shipping.detail;
       summaryBox.innerHTML =
         '<ul class="order-mini">' + items + "</ul>" +
         '<div class="sum-row"><span>عدد القطع</span><b>' + cartCount(cart) + "</b></div>" +
-        '<div class="sum-row sum-row--total"><span>إجمالي المنتجات (بدون الشحن)</span><b>' + money(total) + " ج.م</b></div>" +
+        '<div class="sum-row ' + (hasShipping ? '' : 'sum-row--total') + '"><span>إجمالي المنتجات (بدون الشحن)</span><b>' + money(total) + " ج.م</b></div>" +
+        '<div class="sum-row" id="checkout-shipping"><span>الشحن</span><b>' + (hasShipping ? money(shipping.fee) + " ج.م" : shipping.detail) + '</b></div>' +
+        (hasShipping ? '<div class="sum-row sum-row--total" id="checkout-grand-total"><span>الإجمالي عند الاستلام</span><b>' + money(total + shipping.fee) + ' ج.م</b></div>' : '') +
         '<div class="pay-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg><span>الدفع عند الاستلام: بتدفع للمندوب وقت التسليم.</span></div>';
       return true;
     };
@@ -295,7 +349,8 @@
     var fields = {
       name: { node: el("#f-name"), test: function (v) { return v.trim().length >= 3; } },
       phone: { node: el("#f-phone"), test: function (v) { return /^01[0125]\d{8}$/.test(v.replace(/[\s\-()]/g, "")); } },
-      gov: { node: el("#f-gov"), test: function (v) { return !!v; } },
+      gov: { node: govInput, test: function (v) { return !!v; } },
+      area: { node: areaInput, test: function (v) { return !areaInput.required || !!v; } },
       address: { node: el("#f-address"), test: function (v) { return v.trim().length >= 10; } }
     };
 
@@ -336,8 +391,15 @@
         var p = BY_SLUG[slug], q = cart[slug];
         lines.push((i + 1) + ") " + p.name + " × " + q + " = " + money(p.price * q) + " ج.م");
       });
-      lines.push("", "إجمالي المنتجات (بدون الشحن): " + money(cartTotal(cart)) + " ج.م");
-      lines.push("الشحن بيتحدد على المكالمة قبل إرسال الشحنة.");
+        var subtotal = cartTotal(cart);
+      var shipping = shippingForSelection();
+      lines.push("", "إجمالي المنتجات (بدون الشحن): " + money(subtotal) + " ج.م");
+      if (typeof shipping.fee === "number") {
+        lines.push("الشحن" + (shipping.area ? " (" + shipping.area + ")" : "") + ": " + money(shipping.fee) + " ج.م");
+        lines.push("الإجمالي عند الاستلام: " + money(subtotal + shipping.fee) + " ج.م");
+      } else {
+        lines.push("الشحن يتحدد على المكالمة");
+      }
       lines.push("الدفع عند الاستلام");
       return lines.join("\n");
     };
@@ -395,12 +457,15 @@
       });
     }
 
-    var quote = el("#shipping-quote");
-    if (quote && fields.gov.node) {
-      var bindGovernorate = function () { quote.dataset.governorate = fields.gov.node.value; };
-      fields.gov.node.addEventListener("change", bindGovernorate);
-      bindGovernorate();
+    function onShippingChange() {
+      updateShippingArea();
+      clearPreparedMessage();
+      renderSummary();
     }
+    if (govInput) govInput.addEventListener("change", onShippingChange);
+    if (areaInput) areaInput.addEventListener("change", onShippingChange);
+    window.addEventListener("pageshow", function () { updateShippingArea(); renderSummary(); });
+    updateShippingArea();
     renderSummary();
     document.addEventListener("orbin:cart", function () {
       clearPreparedMessage();
