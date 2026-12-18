@@ -528,14 +528,14 @@
     var items = window.ORBIN.products.filter(function (p) { return UNAVAILABLE.indexOf(p.slug) === -1; });
     grid.innerHTML = items.map(function (p) {
       var name = String(p.name).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
-      return '<article class="card" data-cat="' + (p.cat || '') + '">' +
+      return '<article class="card">' +
         '<a class="card-media" href="' + p.url + '" aria-label="' + name + '">' +
         '<img src="' + p.image + '" alt="' + name + '" width="600" height="600" loading="lazy" decoding="async">' +
         '</a>' +
         '<div class="card-body">' +
         '<h3><a href="' + p.url + '">' + p.name + '</a></h3>' +
         '<div class="card-price"><span class="amount">' + fmt(p.price) + '</span><span class="cur">ج.م</span></div>' +
-        '<div class="card-actions"><button class="btn btn-add add-to-cart" type="button" data-add="' + p.slug + '" data-cart-href="cart.html">أضف للسلة</button></div>' +
+        '<div class="card-actions"><button class="btn btn-gold add-to-cart" type="button" data-add="' + p.slug + '" data-cart-href="cart.html">أضف للسلة</button></div>' +
         '</div></article>';
     }).join("");
     var cEl = el("[data-all-count]");
