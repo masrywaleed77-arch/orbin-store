@@ -584,6 +584,320 @@
     });
   }
 
+  /* ---------- product page: order form inside the page ---------- */
+  (function () {
+    var root = el("#pdp-order");
+    if (!root) return;
+    var slug = root.getAttribute("data-slug");
+    var source = root.getAttribute("data-source");
+    var price = parseInt(root.getAttribute("data-price"), 10) || 0;
+    var product = BY_SLUG[slug] || { name: "", price: price };
+    var endpoint = (CFG.safka && CFG.safka.endpoint) || "";
+    var form = el("#pdp-form");
+    var nameI = el("#o-name"), phoneI = el("#o-phone"), govI = el("#o-gov"),
+      areaI = el("#o-area"), areaF = el("#o-area-field"), addrI = el("#o-address"),
+      qtyI = el("#p-qty"), lineEl = el("#o-line"), subEl = el("#o-sub"),
+      shipEl = el("#o-ship"), totEl = el("#o-total"), statusEl = el("#o-status"),
+      submitBtn = el("#o-submit"), okBox = el("#o-success"),
+      okTitle = el("#o-success-title"), okText = el("#o-success-text"),
+      bbAmount = el("#bb-amount");
+    if (!form || !govI) return;
+
+    var usingSafka = source === "safka" && !!endpoint;
+
+    /* Taager official table: https://taager.com/eg/info (shipping-info-2026), checked 19 Dec 2026 */
+    var TAAGER_RATES = {
+      "القاهرة": 95, "الجيزة": 95, "الإسكندرية": 95,
+      "البحيرة": 100, "الدقهلية": 100, "الشرقية": 100, "الغربية": 100, "القليوبية": 100,
+      "الإسماعيلية": 100, "السويس": 100, "المنوفية": 100, "بورسعيد": 100,
+      "كفر الشيخ": 100, "دمياط": 100, "بني سويف": 100,
+      "سوهاج": 105, "أسيوط": 105, "الفيوم": 105, "أسوان": 105, "قنا": 105,
+      "المنيا": 105, "مطروح": 105, "الأقصر": 105, "البحر الأحمر": 105
+    };
+    var TAAGER_AREAS = {
+      "الإسكندرية": [{ key: "north-coast", label: "الساحل الشمالي", fee: 105 }],
+      "البحيرة": [
+        { key: "wadi-natrun", label: "وادي النطرون", fee: 105 },
+        { key: "north-coast", label: "الساحل الشمالي", fee: 105 }
+      ],
+      "السويس": [{ key: "ain-sokhna", label: "العين السخنة", fee: 105 }]
+    };
+    var TAAGER_GOVS = ["القاهرة", "الجيزة", "الإسكندرية", "الدقهلية", "الشرقية", "القليوبية",
+      "المنوفية", "الغربية", "البحيرة", "كفر الشيخ", "دمياط", "بورسعيد", "الإسماعيلية",
+      "السويس", "شمال سيناء", "جنوب سيناء", "الفيوم", "بني سويف", "المنيا", "أسيوط",
+      "سوهاج", "قنا", "الأقصر", "أسوان", "البحر الأحمر", "الوادي الجديد", "مطروح"];
+    var NAME_FIX = { "بور سعيد": "بورسعيد", "الأسكندرية": "الإسكندرية", "مرسى مطروح": "مطروح" };
+
+    var rows = [];        // [{ value, label, fee }]  fee = number or null
+    var loaded = false;
+
+    function fillGovs(list) {
+      var current = govI.value;
+      govI.replaceChildren();
+      govI.add(new Option("اختار المحافظة", ""));
+      list.forEach(function (r) { govI.add(new Option(r.label, r.value)); });
+      if (current) govI.value = current;
+    }
+
+    function taagerRows() {
+      return TAAGER_GOVS.map(function (g) {
+        var fee = typeof TAAGER_RATES[g] === "number" ? TAAGER_RATES[g] : null;
+        return { value: g, label: g, fee: fee };
+      });
+    }
+
+    function setArea(gov) {
+      if (!areaI || !areaF) return;
+      var areas = usingSafka ? null : TAAGER_AREAS[gov];
+      areaF.hidden = !areas;
+      areaI.disabled = !areas;
+      areaI.required = !!areas;
+      areaI.replaceChildren();
+      if (!areas) return;
+      areaI.add(new Option("اختار منطقة الشحن", ""));
+      areas.forEach(function (a) { areaI.add(new Option(a.label, a.key)); });
+      areaI.add(new Option("باقي مناطق المحافظة", "standard"));
+      areaI.add(new Option("مش متأكد", "unknown"));
+    }
+
+    function govRow() {
+      var v = govI.value;
+      for (var i = 0; i < rows.length; i++) if (rows[i].value === v) return rows[i];
+      return null;
+    }
+
+    function shippingNow() {
+      var row = govRow();
+      if (!row) return { fee: null, label: "اختار المحافظة" };
+      if (typeof row.fee !== "number") return { fee: null, label: "بيتحدد على المكالمة" };
+      if (!usingSafka) {
+        var areas = TAAGER_AREAS[row.value];
+        if (areas && areaI && !areaI.disabled) {
+          var av = areaI.value;
+          if (!av) return { fee: null, label: "اختار منطقة الشحن" };
+          if (av === "unknown") return { fee: null, label: "بيتحدد على المكالمة" };
+          if (av === "standard") return { fee: row.fee, label: null };
+          for (var i = 0; i < areas.length; i++) if (areas[i].key === av) return { fee: areas[i].fee, label: null };
+        }
+      }
+      return { fee: row.fee, label: null };
+    }
+
+    function paint() {
+      var qty = Math.max(1, parseInt(qtyI && qtyI.value, 10) || 1);
+      var line = price * qty;
+      var ship = shippingNow();
+      if (lineEl) lineEl.textContent = money(line) + " ج.م";
+      if (subEl) subEl.textContent = money(line) + " ج.م";
+      if (shipEl) shipEl.textContent = ship.fee === null ? ship.label : money(ship.fee) + " ج.م";
+      if (totEl) totEl.textContent = ship.fee === null ? "—" : money(line + ship.fee) + " ج.م";
+      if (bbAmount) bbAmount.textContent = money(line);
+    }
+
+    function money(n) { return Number(n).toLocaleString("en-US"); }
+
+    var fields = [
+      { node: nameI, ok: function (v) { return v.trim().length >= 3; } },
+      { node: phoneI, ok: function (v) { return /^01[0125]\d{8}$/.test(v.replace(/[\s\-()]/g, "")); } },
+      { node: govI, ok: function (v) { return !!v; } },
+      { node: areaI, ok: function (v) { return !areaI || areaI.disabled || (areaF && areaF.hidden) || !!v; } },
+      { node: addrI, ok: function (v) { return v.trim().length >= 10; } }
+    ];
+
+    function validate() {
+      var first = null;
+      fields.forEach(function (f) {
+        if (!f.node) return;
+        var good = f.ok(f.node.value || "");
+        var wrap = f.node.closest(".field");
+        if (wrap) wrap.setAttribute("data-invalid", good ? "false" : "true");
+        if (!good && !first) first = f.node;
+      });
+      if (first && first.focus) first.focus();
+      return !first;
+    }
+
+    function status(text) {
+      if (statusEl) statusEl.textContent = text || "";
+    }
+
+    function reference() {
+      var key = "orbin.ref." + slug;
+      var saved = "";
+      try { saved = sessionStorage.getItem(key) || ""; } catch (e) {}
+      if (/^ORB-\d{4}-[A-Z0-9]{4}$/.test(saved)) return saved;
+      var d = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", day: "2-digit", month: "2-digit" })
+        .format(new Date()).replace(/\D/g, "");
+      var r = window.crypto && window.crypto.getRandomValues
+        ? window.crypto.getRandomValues(new Uint32Array(1))[0]
+        : Math.floor(Math.random() * 0x100000000);
+      var ref = "ORB-" + d + "-" + (r % 1679616).toString(36).toUpperCase().padStart(4, "0");
+      try { sessionStorage.setItem(key, ref); } catch (e) {}
+      return ref;
+    }
+
+    function message() {
+      var qty = Math.max(1, parseInt(qtyI && qtyI.value, 10) || 1);
+      var line = price * qty;
+      var ship = shippingNow();
+      var gov = govRow();
+      var govLabel = gov ? gov.label : govI.value;
+      var lines = [
+        "رقم مرجع الطلب: " + reference(),
+        "أوردر جديد من موقع أوربين",
+        "",
+        "المنتج: " + product.name,
+        "الكمية: " + qty,
+        "سعر المنتج: " + money(line) + " ج.م",
+        "",
+        "الاسم: " + (nameI.value || "").trim(),
+        "الموبايل: " + (phoneI.value || "").trim(),
+        "المحافظة: " + govLabel,
+        "العنوان: " + (addrI.value || "").trim(),
+        ""
+      ];
+      if (ship.fee === null) lines.push("الشحن: " + ship.label);
+      else {
+        lines.push("الشحن: " + money(ship.fee) + " ج.م");
+        lines.push("الإجمالي عند الاستلام: " + money(line + ship.fee) + " ج.م");
+      }
+      lines.push("الدفع عند الاستلام");
+      return lines.join("\n");
+    }
+
+    function openWhatsApp(text, note) {
+      window.open("https://wa.me/" + CFG.phone + "?text=" + encodeURIComponent(text), "_blank", "noopener");
+      status(note || "فتحنا واتساب — دوس إرسال عشان طلبك يوصلنا.");
+    }
+
+    function succeed(title, text) {
+      if (okTitle) okTitle.textContent = title;
+      if (okText) okText.textContent = text;
+      if (okBox) okBox.setAttribute("data-open", "true");
+    }
+
+    /* load governorates */
+    if (usingSafka) {
+      rows = [];
+      fillGovs([]);
+      fetch(endpoint.replace(/\/order$/, "/shipping"))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok || !d.governorates) throw new Error("bad");
+          rows = d.governorates
+            .filter(function (g) { return g.active !== false && typeof g.price === "number"; })
+            .map(function (g) { return { value: g.name_ar, label: NAME_FIX[g.name_ar] || g.name_ar, fee: g.price }; })
+            .sort(function (a, b) { return a.label.localeCompare(b.label, "ar"); });
+          if (!rows.length) throw new Error("empty");
+          loaded = true;
+          fillGovs(rows);
+          paint();
+        })
+        .catch(function () {
+          rows = taagerRows().map(function (r) { return { value: r.value, label: r.label, fee: null }; });
+          loaded = true;
+          fillGovs(rows);
+          paint();
+        });
+    } else {
+      rows = taagerRows();
+      fillGovs(rows);
+      loaded = true;
+    }
+
+    govI.addEventListener("change", function () {
+      if (!usingSafka) setArea(govI.value);
+      var wrap = govI.closest(".field");
+      if (wrap && govI.value) wrap.setAttribute("data-invalid", "false");
+      paint();
+    });
+    if (areaI) areaI.addEventListener("change", function () {
+      var wrap = areaI.closest(".field");
+      if (wrap && areaI.value) wrap.setAttribute("data-invalid", "false");
+      paint();
+    });
+    [nameI, phoneI, addrI].forEach(function (node) {
+      if (!node) return;
+      node.addEventListener("input", function () {
+        var wrap = node.closest(".field");
+        if (wrap && wrap.getAttribute("data-invalid") === "true") wrap.setAttribute("data-invalid", "false");
+      });
+    });
+    if (qtyI) {
+      qtyI.addEventListener("input", paint);
+      qtyI.addEventListener("change", paint);
+    }
+
+    document.addEventListener("click", function (ev) {
+      var step = ev.target.closest("[data-step]");
+      if (step && step.getAttribute("data-target") === "p-qty") setTimeout(paint, 0);
+      var scroll = ev.target.closest("[data-scroll-order]");
+      if (scroll) {
+        ev.preventDefault();
+        var target = form || root;
+        if (target.scrollIntoView) target.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (nameI && nameI.focus) setTimeout(function () { nameI.focus({ preventScroll: true }); }, 350);
+      }
+      var addGo = ev.target.closest("[data-add-go]");
+      if (addGo) {
+        var q = qtyI ? Math.max(1, parseInt(qtyI.value, 10) || 1) : 1;
+        addToCart(addGo.getAttribute("data-add-go"), q);
+      }
+    });
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      status("");
+      if (!loaded) { status("لحظة واحدة، بنحمّل المحافظات…"); return; }
+      if (!validate()) { status("راجع الحقول اللي محتاجة تعديل."); return; }
+      var text = message();
+
+      if (!usingSafka) { openWhatsApp(text); return; }
+
+      var ship = shippingNow();
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "بنسجل طلبك…"; }
+      var payload = {
+        ref: reference(),
+        name: (nameI.value || "").trim(),
+        phone: (phoneI.value || "").trim(),
+        gov: govI.value,
+        city: "",
+        address: (addrI.value || "").trim(),
+        note: "",
+        items: [{ slug: slug, qty: Math.max(1, parseInt(qtyI && qtyI.value, 10) || 1) }]
+      };
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+        .then(function (res) {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "أكد الطلب — الدفع عند الاستلام"; }
+          if (res && res.ok) {
+            var serial = res.serial_number || res.order_id || "";
+            var total = typeof res.total === "number" ? " الإجمالي: " + money(res.total) + " ج.م." : "";
+            succeed("تم تسجيل طلبك" + (serial ? " — رقم الطلب: " + serial : ""),
+              "هنكلمك على " + payload.phone + " لتأكيد العنوان قبل الشحن." + total);
+            form.reset();
+            if (qtyI) qtyI.value = 1;
+            setArea("");
+            paint();
+            toast("تم تسجيل طلبك" + (serial ? ": " + serial : ""));
+            return;
+          }
+          openWhatsApp(text, "مقدرناش نسجل الطلب تلقائيًا، فتحنالك واتساب بكل التفاصيل: دوس إرسال.");
+        })
+        .catch(function () {
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "أكد الطلب — الدفع عند الاستلام"; }
+          openWhatsApp(text, "في مشكلة في الاتصال، فتحنالك واتساب بكل التفاصيل: دوس إرسال.");
+        });
+    });
+
+    if (usingSafka) { if (areaF) areaF.hidden = true; if (areaI) { areaI.disabled = true; areaI.required = false; } }
+    else { setArea(""); }
+    paint();
+  })();
+
   /* ---------- availability gate (products the supplier cannot ship) ---------- */
   var UNAVAILABLE = ["blender-bag", "projector", "carpet-set", "corner-carpet", "mop-corner", "ab-wheel", "ac-cleaner", "acrylic-board", "car-care-kit", "drill-set", "portable-vacuum-car", "callus-gel", "borescope", "game-stick", "water-flosser", "wardrobe-shoes-rack"];
   if (UNAVAILABLE.length) {

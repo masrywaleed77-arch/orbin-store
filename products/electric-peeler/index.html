@@ -61,20 +61,62 @@
         <span class="chip chip--neutral">توصيل لكل المحافظات</span>
       </div>
       <p class="p-desc">اسم الماركة: Generic النوع: ماكينة تقشير كهربائية للفواكه والخضروات</p>
-      <div class="p-buy">
+      <div class="p-buy pdp-order" id="pdp-order" data-slug="electric-peeler" data-source="taager" data-price="498">
         <div class="p-buy-row">
           <div class="qty">
             <button type="button" data-step="-1" data-target="p-qty" aria-label="قلل الكمية">−</button>
             <input id="p-qty" type="number" inputmode="numeric" min="1" max="20" value="1" aria-label="الكمية">
             <button type="button" data-step="1" data-target="p-qty" aria-label="زود الكمية">+</button>
           </div>
-          <button class="btn btn-gold" style="flex:1" type="button" data-add="electric-peeler" data-qty-from="p-qty" data-cart-href="../../cart.html">أضف للسلة</button>
+          <div class="p-qty-total"><span>إجمالي المنتج</span><b id="o-line">498 <span class="cur">ج.م</span></b></div>
         </div>
-        <a class="btn btn-navy btn-block" href="../../checkout.html" data-order-now="electric-peeler">اطلب الآن</a>
-        <a class="btn btn-line btn-block" href="https://wa.me/201120019903?text=أوربين:%20عايز%20أطلب%20«ماكينة%20تقشير%20كهربائية%2050%20وات%20بشفرة%20من%20الفولاذ%20المقاوم%20للصدأ%2020%20سم»%20بسعر%20498%20ج.م" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg> اطلب على واتساب</a>
+        <form class="order-form" id="pdp-form" novalidate>
+          <h2 class="of-title">اطلب دلوقتي</h2>
+          <p class="of-sub">اكتب بياناتك، والشحن بيتحدد حسب محافظتك قبل ما تأكد الطلب.</p>
+          <div class="field">
+            <label for="o-name">الاسم <span class="req">*</span></label>
+            <input id="o-name" name="name" type="text" autocomplete="name" placeholder="اسمك بالكامل" required>
+            <span class="err">اكتب اسمك بالكامل (3 حروف على الأقل).</span>
+          </div>
+          <div class="field">
+            <label for="o-phone">رقم الموبايل <span class="req">*</span></label>
+            <input id="o-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr" required>
+            <span class="err">اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ010 أو 011 أو 012 أو 015).</span>
+          </div>
+          <div class="field">
+            <label for="o-gov">المحافظة <span class="req">*</span></label>
+            <select id="o-gov" name="gov" required>
+              <option value="">اختار المحافظة</option>
+            </select>
+            <span class="err">اختار المحافظة عشان يظهر سعر الشحن.</span>
+          </div>
+          <div class="field" id="o-area-field" hidden>
+            <label for="o-area">منطقة الشحن <span class="req">*</span></label>
+            <select id="o-area" name="area"></select>
+            <span class="err">اختار منطقة الشحن أو «مش متأكد».</span>
+          </div>
+          <div class="field">
+            <label for="o-address">العنوان بالتفصيل <span class="req">*</span></label>
+            <textarea id="o-address" name="address" placeholder="المحافظة، المنطقة، الشارع، رقم العمارة، الدور، الشقة، وأي علامة مميزة" required></textarea>
+            <span class="err">اكتب العنوان بالتفصيل (10 حروف على الأقل).</span>
+          </div>
+          <div class="order-sum" aria-live="polite">
+            <div class="os-row"><span>سعر المنتج</span><b id="o-sub">498 ج.م</b></div>
+            <div class="os-row"><span>الشحن</span><b id="o-ship">اختار المحافظة</b></div>
+            <div class="os-row os-row--total"><span>الإجمالي عند الاستلام</span><b id="o-total">—</b></div>
+          </div>
+          <button class="btn btn-gold btn-block of-submit" id="o-submit" type="submit">أرسل الطلب على واتساب</button>
+          <p class="of-trust">الدفع عند الاستلام · التوصيل من يومين لـ5 أيام عمل · استبدال أو استرجاع خلال 14 يوم للمنتج المعيب</p>
+          <p class="of-status" id="o-status" role="status"></p>
+          <div class="of-success" id="o-success" role="status">
+            <b id="o-success-title"></b>
+            <span id="o-success-text"></span>
+          </div>
+          <p class="of-alt">عايز تسأل الأول؟ <a href="https://wa.me/201120019903?text=أوربين:%20عايز%20أطلب%20«ماكينة%20تقشير%20كهربائية%2050%20وات%20بشفرة%20من%20الفولاذ%20المقاوم%20للصدأ%2020%20سم»%20بسعر%20498%20ج.م" target="_blank" rel="noopener">كلمنا على واتساب</a> · أو <a href="../../cart.html" data-add-go="electric-peeler" data-qty-from="p-qty">ضيفه للسلة</a></p>
+        </form>
       </div>
       <div class="p-facts">
-        <div class="p-fact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="19" r="1.8"/><circle cx="17.5" cy="19" r="1.8"/></svg><div><b>توصيل لكل المحافظات</b><span>الشحن بيتحدد معاك في مكالمة التأكيد قبل الشحن.</span></div></div>
+        <div class="p-fact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h13v13H1z"/><path d="M14 8h4l3 3v5h-7z"/><circle cx="5.5" cy="19" r="1.8"/><circle cx="17.5" cy="19" r="1.8"/></svg><div><b>توصيل لكل المحافظات</b><span>مدة التوصيل من يومين لـ5 أيام عمل، وسعر الشحن بيتحدد حسب محافظتك قبل تأكيد الطلب.</span></div></div>
         <div class="p-fact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 10v4M18 10v4"/></svg><div><b>الدفع عند الاستلام</b><span>بتدفع للمندوب وقت التسليم، من غير دفع أونلاين.</span></div></div>
         <div class="p-fact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 21v-5h5"/></svg><div><b>استبدال أو استرجاع خلال 14 يوم</b><span>للمنتج المعيب، حسب <a href="../../returns.html">سياسة الإرجاع</a>.</span></div></div>
       </div>
@@ -137,8 +179,8 @@
 </div></section>
 
 <div class="buybar">
-  <div class="bb-price"><b>498 <span style="font-size:12px;font-weight:500">ج.م</span></b><small>الدفع عند الاستلام</small></div>
-  <button class="btn btn-gold" type="button" data-add="electric-peeler" data-qty-from="p-qty" data-cart-href="../../cart.html">أضف للسلة</button>
+  <div class="bb-price"><b><span id="bb-amount">498</span> <span style="font-size:12px;font-weight:500">ج.م</span></b><small>الدفع عند الاستلام</small></div>
+  <button class="btn btn-gold" type="button" data-scroll-order="1">اطلب الآن</button>
 </div>
 <script>document.body.classList.add('has-buybar');</script>
 <footer class="site-footer"><div class="wrap">
