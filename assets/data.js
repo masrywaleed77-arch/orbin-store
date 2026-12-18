@@ -66,9 +66,9 @@ window.ORBIN = {
   },
   {
    "slug": "bubble-gun",
-   "name": "مسدس فقاعات بازوكا كهربائي 40 فتحة + زجاجتين سائل فقاعات (وردي)",
+   "name": "مسدس فقاعات التريند 8 فتحات",
    "price": 350,
-   "image": "assets/img/bubble-gun-1.svg",
+   "image": "assets/img/bubble-gun-safka-1.webp",
    "url": "products/bubble-gun/",
    "cat": "kids",
    "source": "safka"
@@ -156,9 +156,9 @@ window.ORBIN = {
   },
   {
    "slug": "face-massager",
-   "name": "جهاز مساج ونحت الوجه الإلكتروني",
+   "name": "جهاز رفع ونحت الوجه الذكي",
    "price": 600,
-   "image": "assets/img/face-massager-1.svg",
+   "image": "assets/img/face-massager-safka-1.webp",
    "url": "products/face-massager/",
    "cat": "care",
    "source": "safka"
@@ -282,9 +282,9 @@ window.ORBIN = {
   },
   {
    "slug": "shower-head",
-   "name": "دش حنفية 2 في 1 الحديث",
+   "name": "سماعة دش تربو بضغط عالي وتدليك (2 في 1)",
    "price": 240,
-   "image": "assets/img/shower-head-1.svg",
+   "image": "assets/img/shower-head-safka-1.webp",
    "url": "products/shower-head/",
    "cat": "home",
    "source": "safka"
@@ -309,9 +309,9 @@ window.ORBIN = {
   },
   {
    "slug": "tap-filter",
-   "name": "فلتر حنفية سهل التركيب",
+   "name": "وصلة حنفية بفلتر بتلف 360°",
    "price": 150,
-   "image": "assets/img/tap-filter-1.svg",
+   "image": "assets/img/tap-filter-safka-1.webp",
    "url": "products/tap-filter/",
    "cat": "home",
    "source": "safka"
