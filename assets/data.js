@@ -50,7 +50,7 @@ window.ORBIN = {
    "slug": "bt-radio",
    "name": "سماعة بلوتوث وراديو (5 في 1)",
    "price": 700,
-   "image": "assets/img/bt-radio-1.webp",
+   "image": "assets/img/bt-radio-1-clean.webp",
    "url": "products/bt-radio/",
    "cat": "tech",
    "source": "taager"
@@ -59,7 +59,7 @@ window.ORBIN = {
    "slug": "bt-speaker",
    "name": "مكبر صوت بلوتوث محمول WSJAR",
    "price": 500,
-   "image": "assets/img/bt-speaker-1.webp",
+   "image": "assets/img/bt-speaker-2.webp",
    "url": "products/bt-speaker/",
    "cat": "tech",
    "source": "taager"
@@ -95,7 +95,7 @@ window.ORBIN = {
    "slug": "car-display",
    "name": "شاشة عرض سمارت بالابليكشن للسيارة",
    "price": 1260,
-   "image": "assets/img/car-display-1.svg",
+   "image": "assets/img/car-display-1-clean.webp",
    "url": "products/car-display/",
    "cat": "tech",
    "source": "taager"
