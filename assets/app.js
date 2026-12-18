@@ -46,6 +46,17 @@
   }
 
   /* ---------- helpers ---------- */
+  function isSafkaSlug(slug) { return !!(BY_SLUG[slug] && BY_SLUG[slug].source === "safka"); }
+  function normGov(name) {
+    return String(name || "")
+      .replace(/[\u0623\u0625\u0622]/g, "\u0627")
+      .replace(/\u0649/g, "\u064a")
+      .replace(/\u0629/g, "\u0647")
+      .replace(/\s+/g, "")
+      .trim();
+  }
+  var MIXED_NOTICE = "منتجات صفقة ومنتجات تاجر بتتوصل من مخازن مختلفة، كمّل أوردرك من نوع واحد: يا تشيل منتجات صفقة يا تشيل منتجات تاجر.";
+
   function money(n) {
     return n.toLocaleString("en-US");
   }
@@ -273,6 +284,12 @@
       var standard = shippingRates.get(gov);
       var area = areaInput && !areaInput.disabled ? areaInput.value : "standard";
       if (!gov) return {fee: null, detail: "اختار المحافظة عشان يظهر سعر الشحن."};
+      var cartNow = readCart();
+      var slugsNow = Object.keys(cartNow);
+      if (slugsNow.length && slugsNow.every(isSafkaSlug) && safkaShip) {
+        var safkaFee = safkaShip[normGov(gov)];
+        return typeof safkaFee === "number" ? {fee: safkaFee, safka: true} : {fee: null, detail: "الشحن يتحدد على المكالمة"};
+      }
       if (area === "") return {fee: null, detail: "اختار منطقة الشحن عشان يظهر السعر."};
       if (area === "unknown" || typeof standard !== "number") return {fee: null, detail: "الشحن يتحدد على المكالمة"};
       var match = (specialAreas.get(gov) || []).find(function (item) { return item.key === area; });
@@ -318,8 +335,14 @@
         try { sessionStorage.removeItem("orbin.order-ref.v1"); } catch (e) {}
         return false;
       }
-      if (waBtn) waBtn.disabled = false;
-      if (copyBtn) copyBtn.disabled = false;
+      var hasSafka = slugs.some(isSafkaSlug);
+      var hasTaager = slugs.some(function (s) { return !isSafkaSlug(s); });
+      var mixed = hasSafka && hasTaager;
+      if (waBtn) {
+        waBtn.disabled = mixed;
+        waBtn.textContent = (safkaEndpoint && hasSafka && !hasTaager) ? "أكد الطلب" : "أرسل الطلب على واتساب";
+      }
+      if (copyBtn) copyBtn.disabled = mixed;
       var ref = referenceFor(cart);
       if (refValue) refValue.textContent = ref;
       if (refBox) refBox.hidden = false;
@@ -342,7 +365,8 @@
         '<div class="sum-row ' + (hasShipping ? '' : 'sum-row--total') + '"><span>إجمالي المنتجات (بدون الشحن)</span><b>' + money(total) + " ج.م</b></div>" +
         '<div class="sum-row" id="checkout-shipping"><span>الشحن</span><b>' + (hasShipping ? money(shipping.fee) + " ج.م" : shipping.detail) + '</b></div>' +
         (hasShipping ? '<div class="sum-row sum-row--total" id="checkout-grand-total"><span>الإجمالي عند الاستلام</span><b>' + money(total + shipping.fee) + ' ج.م</b></div>' : '') +
-        '<div class="pay-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg><span>الدفع عند الاستلام: بتدفع للمندوب وقت التسليم.</span></div>';
+        '<div class="pay-note"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M2 10h20"/></svg><span>الدفع عند الاستلام: بتدفع للمندوب وقت التسليم.</span></div>' +
+        (mixed ? '<p class="pay-note pay-note--warn" role="alert" style="color:#8a1c1c;font-weight:600">' + MIXED_NOTICE + '</p>' : '');
       return true;
     };
 
@@ -376,9 +400,9 @@
       });
     });
 
-    var buildMessage = function () {
+    var buildMessage = function (onlySlugs, extraLines) {
       var cart = readCart();
-      var slugs = Object.keys(cart);
+      var slugs = onlySlugs || Object.keys(cart);
       var lines = ["رقم مرجع الطلب: " + referenceFor(cart), "أوردر جديد من موقع أوربين", ""];
       lines.push("الاسم: " + (el("#f-name").value || "").trim());
       lines.push("الموبايل: " + (el("#f-phone").value || "").trim());
@@ -391,7 +415,7 @@
         var p = BY_SLUG[slug], q = cart[slug];
         lines.push((i + 1) + ") " + p.name + " × " + q + " = " + money(p.price * q) + " ج.م");
       });
-        var subtotal = cartTotal(cart);
+        var subtotal = slugs.reduce(function (t, k) { return t + BY_SLUG[k].price * cart[k]; }, 0);
       var shipping = shippingForSelection();
       lines.push("", "إجمالي المنتجات (بدون الشحن): " + money(subtotal) + " ج.م");
       if (typeof shipping.fee === "number") {
@@ -401,6 +425,7 @@
         lines.push("الشحن يتحدد على المكالمة");
       }
       lines.push("الدفع عند الاستلام");
+      if (extraLines && extraLines.length) lines.push("", ...extraLines);
       return lines.join("\n");
     };
 
@@ -419,13 +444,99 @@
 
     if (form) {
       form.addEventListener("input", clearPreparedMessage);
+      // Safka endpoint (set in data.js as CFG.safka.endpoint). Empty = WhatsApp only.
+      var safkaEndpoint = (CFG.safka && CFG.safka.endpoint) || "";
+      var safkaShip = null;
+      if (safkaEndpoint) {
+        fetch(safkaEndpoint.replace(/\/order$/, "/shipping"))
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (!d || !d.ok || !d.governorates) return;
+            safkaShip = {};
+            d.governorates.forEach(function (g) {
+              if (g.active === false) return;
+              safkaShip[normGov(g.name_ar)] = g.price;
+            });
+            if (typeof renderSummary === "function") renderSummary();
+          })
+          .catch(function () {});
+      }
+
+      function openWhatsApp(msg, note) {
+        var url = "https://wa.me/" + CFG.phone + "?text=" + encodeURIComponent(msg);
+        window.open(url, "_blank", "noopener");
+        setStatus(note || "الطلب لسه ما اتبعتش: دوس إرسال في واتساب. لو ما فتحش، استخدم «انسخ الطلب».");
+      }
+
+      function payloadFor(slugs) {
+        var cart = readCart();
+        return {
+          ref: referenceFor(cart),
+          name: (el("#f-name").value || "").trim(),
+          phone: (el("#f-phone").value || "").trim(),
+          gov: (el("#f-gov").value || ""),
+          city: areaInput && !areaInput.disabled ? areaInput.value : "",
+          address: (el("#f-address").value || "").trim(),
+          note: (el("#f-notes").value || "").trim(),
+          items: slugs.map(function (slug) { return { slug: slug, qty: cart[slug] }; })
+        };
+      }
+
+      function postOrder(payload) {
+        return fetch(safkaEndpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); })
+          .catch(function () { return { ok: false }; });
+      }
+
       form.addEventListener("submit", function (ev) {
         ev.preventDefault();
         var msg = prepareMessage();
         if (!msg) return;
-        var url = "https://wa.me/" + CFG.phone + "?text=" + encodeURIComponent(msg);
-        window.open(url, "_blank", "noopener");
-        setStatus("الطلب لسه ما اتبعتش: دوس إرسال في واتساب. لو ما فتحش، استخدم «انسخ الطلب».");
+        var cart = readCart();
+        var slugs = Object.keys(cart);
+        var safkaSlugs = slugs.filter(isSafkaSlug);
+        var otherSlugs = slugs.filter(function (s) { return !isSafkaSlug(s); });
+
+        if (safkaSlugs.length && otherSlugs.length) { setStatus(MIXED_NOTICE); renderSummary(); return; }
+        if (!safkaEndpoint || !safkaSlugs.length) { openWhatsApp(msg); return; }
+
+        if (waBtn) { waBtn.disabled = true; waBtn.textContent = "جاري تسجيل الطلب..."; }
+        setStatus("بنسجل طلبك...");
+
+        postOrder(payloadFor(safkaSlugs)).then(function (res) {
+          var ok = !!(res && res.ok);
+          var serial = ok ? (res.serial_number || res.order_id || "") : "";
+          if (ok) {
+            var remaining = readCart();
+            safkaSlugs.forEach(function (s) { delete remaining[s]; });
+            writeCart(remaining);
+          }
+          if (waBtn) { waBtn.disabled = false; waBtn.textContent = "أرسل الطلب"; }
+
+          if (otherSlugs.length) {
+            var extra = ok
+              ? ["أوردر صفقة اتسجل برقم: " + serial]
+              : ["أوردر صفقة لم يتسجل تلقائيًا — بيتأكد على المكالمة"];
+            var restMsg = buildMessage(otherSlugs, extra);
+            waText.value = restMsg;
+            openWhatsApp(restMsg, ok
+              ? "تم تسجيل طلب صفقة رقم " + serial + ". باقي المنتجات فتحنالك واتساب: دوس إرسال."
+              : "مقدرناش نسجل طلب صفقة تلقائيًا. فتحنالك واتساب بكل الطلب: دوس إرسال.");
+            return;
+          }
+          if (ok) {
+            setStatus(serial
+              ? "تم تسجيل طلبك بنجاح. رقم الطلب: " + serial + " — هنكلمك لتأكيد العنوان."
+              : "تم تسجيل طلبك بنجاح — هنكلمك لتأكيد العنوان.");
+            if (form) form.reset();
+            renderSummary();
+            return;
+          }
+          openWhatsApp(msg, "مقدرناش نسجل الطلب تلقائيًا، فتحنالك واتساب: دوس إرسال.");
+        });
       });
     }
 
