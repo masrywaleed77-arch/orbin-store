@@ -109,7 +109,7 @@ window.ORBIN = {
   {
    "slug": "massage-roller",
    "name": "رولر مساج مرن للسيلوليت ونحت الجسم",
-   "price": 510,
+   "price": 460,
    "image": "assets/img/massage-roller-2.svg",
    "url": "products/massage-roller/"
   },
