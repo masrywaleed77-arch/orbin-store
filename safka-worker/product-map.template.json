@@ -1,0 +1,385 @@
+{
+  "generated": "2026-12-18T18:18:35.387Z",
+  "products": {
+    "ab-wheel": {
+      "name": "عجلة بطن + جهاز تمرين منزلي",
+      "price": 1000,
+      "cat": "care",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "ac-cleaner": {
+      "name": "عرض 3 قطع Cool Clean منظف تكييف السيارة والمنزل",
+      "price": 545,
+      "cat": "",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "acrylic-board": {
+      "name": "عرض قطعتين لوح أكريليك مع ضوء",
+      "price": 610,
+      "cat": "kids",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "blender-bag": {
+      "name": "الخلاط المحمول الترند + شنطة زجاجة مغناطيسية لجيم",
+      "price": 952,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "borescope": {
+      "name": "كاميرا فحص بمنظار 5 متر + حامل موبايل",
+      "price": 790,
+      "cat": "tech",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "bt-radio": {
+      "name": "سماعة بلوتوث وراديو (5 في 1)",
+      "price": 700,
+      "cat": "tech",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "bt-speaker": {
+      "name": "مكبر صوت بلوتوث محمول WSJAR",
+      "price": 500,
+      "cat": "tech",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "bubble-gun": {
+      "name": "مسدس فقاعات بازوكا كهربائي 40 فتحة + زجاجتين سائل فقاعات (وردي)",
+      "price": 291,
+      "cat": "kids",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "callus-gel": {
+      "name": "جل مزيل الجلد الميت والكالو 250مل",
+      "price": 460,
+      "cat": "care",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "car-care-kit": {
+      "name": "مجموعة العناية بالسيارة",
+      "price": 660,
+      "cat": "car",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "car-display": {
+      "name": "شاشة عرض سمارت بالابليكشن للسيارة",
+      "price": 1260,
+      "cat": "tech",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "car-kids-tray": {
+      "name": "ترابيزة سفر للأطفال داخل السيارة",
+      "price": 940,
+      "cat": "car",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "car-seat-cover": {
+      "name": "فرش كراسي السيارة",
+      "price": 760,
+      "cat": "car",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "carpet-set": {
+      "name": "طقم موكيت فائق الامتصاص 2 قطعة + مساحة وبخاخة 2 في 1",
+      "price": 540,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "corner-carpet": {
+      "name": "عرض ركنة حمام 4 رف + طقم موكيت فائق الامتصاص 2 قطعة",
+      "price": 670,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "drill-set": {
+      "name": "عرض شنطة شنيور لاسلكي ببطاريتين مع طقم لقم ووصلة للأماكن الضيقة + طقم زرادية 5 في 1 برؤوس قابلة للتبديل",
+      "price": 1732,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "electric-peeler": {
+      "name": "ماكينة تقشير كهربائية 50 وات بشفرة من الفولاذ المقاوم للصدأ 20 سم",
+      "price": 498,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "face-massager": {
+      "name": "جهاز مساج ونحت الوجه الإلكتروني",
+      "price": 890,
+      "cat": "care",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "game-stick": {
+      "name": "Game Stick PRO 4K + حامل موبايل",
+      "price": 1000,
+      "cat": "tech",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "gel-blaster": {
+      "name": "مسدس جيل USB",
+      "price": 585,
+      "cat": "tech",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "hidden-camera-detector": {
+      "name": "جهاز كشف الكاميرات المخفية",
+      "price": 890,
+      "cat": "tech",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "kitchen-5in1": {
+      "name": "جهاز مطبخ كهربائي محمول متعدد الوظائف 5 في 1",
+      "price": 590,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "massage-roller": {
+      "name": "رولر مساج مرن للسيلوليت ونحت الجسم",
+      "price": 460,
+      "cat": "care",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "metal-stand": {
+      "name": "استاند معدني 125×80 عمق 32 سم",
+      "price": 2200,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "mop-corner": {
+      "name": "عرض مساحة وبخاخة 2 في 1 مع ركنة حمام 4 رف",
+      "price": 800,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "mosquito-screen": {
+      "name": "مانع ناموس للشباك 130×150",
+      "price": 307,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "pliers-set": {
+      "name": "طقم زرادية 5 في 1 برؤوس قابلة للتبديل",
+      "price": 775,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "portable-vacuum-car": {
+      "name": "عرض المكنسة المحمولة شفط و طرد + قطعتين مزيل خدوش السيارات",
+      "price": 590,
+      "cat": "car",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "power-bank-10000": {
+      "name": "باور بانك 10000 اسود",
+      "price": 750,
+      "cat": "tech",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "projector": {
+      "name": "بروجيكتور محمول HD 1080P واي فاي",
+      "price": 1995,
+      "cat": "tech",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "resistance-bands": {
+      "name": "أحزمة مقاومة للياقة 11 قطعة",
+      "price": 490,
+      "cat": "care",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "shower-head": {
+      "name": "دش حنفية 2 في 1 الحديث",
+      "price": 450,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "slim-vest": {
+      "name": "فيست رياضي للتخسيس",
+      "price": 470,
+      "cat": "care",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "spin-mop": {
+      "name": "مساحة سهلة العصر",
+      "price": 330,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "tap-filter": {
+      "name": "فلتر حنفية سهل التركيب",
+      "price": 460,
+      "cat": "home",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "walkie-talkie-kids": {
+      "name": "طقم لعبة واكي توكي تواصل فيديو للأطفال (قطعتين)",
+      "price": 1250,
+      "cat": "kids",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "wardrobe-shoes-rack": {
+      "name": "عرض دولاب 3 ضلفة عملي بغطاء الحديث + جزامه 7 دور - بلاستيك",
+      "price": 1090,
+      "cat": "",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    },
+    "water-flosser": {
+      "name": "جهاز خيط الأسنان المائي",
+      "price": 690,
+      "cat": "care",
+      "safka": {
+        "product": null,
+        "property": null,
+        "commission": null
+      }
+    }
+  }
+}

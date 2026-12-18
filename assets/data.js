@@ -7,7 +7,8 @@ window.ORBIN = {
    "price": 1000,
    "image": "assets/img/ab-wheel-1.webp",
    "url": "products/ab-wheel/",
-   "cat": "care"
+   "cat": "care",
+   "source": "taager"
   },
   {
    "slug": "ac-cleaner",
@@ -15,7 +16,8 @@ window.ORBIN = {
    "price": 545,
    "image": "assets/img/ac-cleaner-1.webp",
    "url": "products/ac-cleaner/",
-   "cat": ""
+   "cat": "",
+   "source": "taager"
   },
   {
    "slug": "acrylic-board",
@@ -23,7 +25,8 @@ window.ORBIN = {
    "price": 610,
    "image": "assets/img/acrylic-board-1.webp",
    "url": "products/acrylic-board/",
-   "cat": "kids"
+   "cat": "kids",
+   "source": "taager"
   },
   {
    "slug": "blender-bag",
@@ -31,7 +34,8 @@ window.ORBIN = {
    "price": 952,
    "image": "assets/img/blender-bag-1.webp",
    "url": "products/blender-bag/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "borescope",
@@ -39,7 +43,8 @@ window.ORBIN = {
    "price": 790,
    "image": "assets/img/borescope-1.webp",
    "url": "products/borescope/",
-   "cat": "tech"
+   "cat": "tech",
+   "source": "taager"
   },
   {
    "slug": "bt-radio",
@@ -47,7 +52,8 @@ window.ORBIN = {
    "price": 700,
    "image": "assets/img/bt-radio-1.webp",
    "url": "products/bt-radio/",
-   "cat": "tech"
+   "cat": "tech",
+   "source": "taager"
   },
   {
    "slug": "bt-speaker",
@@ -55,7 +61,8 @@ window.ORBIN = {
    "price": 500,
    "image": "assets/img/bt-speaker-1.webp",
    "url": "products/bt-speaker/",
-   "cat": "tech"
+   "cat": "tech",
+   "source": "taager"
   },
   {
    "slug": "bubble-gun",
@@ -63,7 +70,8 @@ window.ORBIN = {
    "price": 291,
    "image": "assets/img/bubble-gun-1.svg",
    "url": "products/bubble-gun/",
-   "cat": "kids"
+   "cat": "kids",
+   "source": "taager"
   },
   {
    "slug": "callus-gel",
@@ -71,7 +79,8 @@ window.ORBIN = {
    "price": 460,
    "image": "assets/img/callus-gel-1.webp",
    "url": "products/callus-gel/",
-   "cat": "care"
+   "cat": "care",
+   "source": "taager"
   },
   {
    "slug": "car-care-kit",
@@ -79,7 +88,8 @@ window.ORBIN = {
    "price": 660,
    "image": "assets/img/car-care-kit-1.webp",
    "url": "products/car-care-kit/",
-   "cat": "car"
+   "cat": "car",
+   "source": "taager"
   },
   {
    "slug": "car-display",
@@ -87,7 +97,8 @@ window.ORBIN = {
    "price": 1260,
    "image": "assets/img/car-display-1.svg",
    "url": "products/car-display/",
-   "cat": "tech"
+   "cat": "tech",
+   "source": "taager"
   },
   {
    "slug": "car-kids-tray",
@@ -95,7 +106,8 @@ window.ORBIN = {
    "price": 940,
    "image": "assets/img/car-kids-tray-1.svg",
    "url": "products/car-kids-tray/",
-   "cat": "car"
+   "cat": "car",
+   "source": "taager"
   },
   {
    "slug": "car-seat-cover",
@@ -103,7 +115,8 @@ window.ORBIN = {
    "price": 760,
    "image": "assets/img/car-seat-cover-1.svg",
    "url": "products/car-seat-cover/",
-   "cat": "car"
+   "cat": "car",
+   "source": "taager"
   },
   {
    "slug": "carpet-set",
@@ -111,7 +124,8 @@ window.ORBIN = {
    "price": 540,
    "image": "assets/img/carpet-set-1.webp",
    "url": "products/carpet-set/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "corner-carpet",
@@ -119,7 +133,8 @@ window.ORBIN = {
    "price": 670,
    "image": "assets/img/corner-carpet-1.webp",
    "url": "products/corner-carpet/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "drill-set",
@@ -127,7 +142,8 @@ window.ORBIN = {
    "price": 1732,
    "image": "assets/img/drill-set-1.webp",
    "url": "products/drill-set/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "electric-peeler",
@@ -135,7 +151,8 @@ window.ORBIN = {
    "price": 498,
    "image": "assets/img/electric-peeler-1.svg",
    "url": "products/electric-peeler/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "face-massager",
@@ -143,7 +160,8 @@ window.ORBIN = {
    "price": 890,
    "image": "assets/img/face-massager-1.svg",
    "url": "products/face-massager/",
-   "cat": "care"
+   "cat": "care",
+   "source": "taager"
   },
   {
    "slug": "game-stick",
@@ -151,7 +169,8 @@ window.ORBIN = {
    "price": 1000,
    "image": "assets/img/game-stick-2.svg",
    "url": "products/game-stick/",
-   "cat": "tech"
+   "cat": "tech",
+   "source": "taager"
   },
   {
    "slug": "gel-blaster",
@@ -159,7 +178,8 @@ window.ORBIN = {
    "price": 585,
    "image": "assets/img/gel-blaster-2.svg",
    "url": "products/gel-blaster/",
-   "cat": "tech"
+   "cat": "tech",
+   "source": "taager"
   },
   {
    "slug": "hidden-camera-detector",
@@ -167,7 +187,8 @@ window.ORBIN = {
    "price": 890,
    "image": "assets/img/hidden-camera-detector-1.svg",
    "url": "products/hidden-camera-detector/",
-   "cat": "tech"
+   "cat": "tech",
+   "source": "taager"
   },
   {
    "slug": "kitchen-5in1",
@@ -175,7 +196,8 @@ window.ORBIN = {
    "price": 590,
    "image": "assets/img/kitchen-5in1-1.svg",
    "url": "products/kitchen-5in1/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "massage-roller",
@@ -183,7 +205,8 @@ window.ORBIN = {
    "price": 460,
    "image": "assets/img/massage-roller-2.svg",
    "url": "products/massage-roller/",
-   "cat": "care"
+   "cat": "care",
+   "source": "taager"
   },
   {
    "slug": "metal-stand",
@@ -191,7 +214,8 @@ window.ORBIN = {
    "price": 2200,
    "image": "assets/img/metal-stand-1.webp",
    "url": "products/metal-stand/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "mop-corner",
@@ -199,7 +223,8 @@ window.ORBIN = {
    "price": 800,
    "image": "assets/img/mop-corner-1.webp",
    "url": "products/mop-corner/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "mosquito-screen",
@@ -207,7 +232,8 @@ window.ORBIN = {
    "price": 307,
    "image": "assets/img/mosquito-screen-1.svg",
    "url": "products/mosquito-screen/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "pliers-set",
@@ -215,7 +241,8 @@ window.ORBIN = {
    "price": 775,
    "image": "assets/img/pliers-set-2.svg",
    "url": "products/pliers-set/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "portable-vacuum-car",
@@ -223,7 +250,8 @@ window.ORBIN = {
    "price": 590,
    "image": "assets/img/portable-vacuum-car-1.webp",
    "url": "products/portable-vacuum-car/",
-   "cat": "car"
+   "cat": "car",
+   "source": "taager"
   },
   {
    "slug": "power-bank-10000",
@@ -231,7 +259,8 @@ window.ORBIN = {
    "price": 750,
    "image": "assets/img/power-bank-10000-1.svg",
    "url": "products/power-bank-10000/",
-   "cat": "tech"
+   "cat": "tech",
+   "source": "taager"
   },
   {
    "slug": "projector",
@@ -239,7 +268,8 @@ window.ORBIN = {
    "price": 1995,
    "image": "assets/img/projector-1.webp",
    "url": "products/projector/",
-   "cat": "tech"
+   "cat": "tech",
+   "source": "taager"
   },
   {
    "slug": "resistance-bands",
@@ -247,7 +277,8 @@ window.ORBIN = {
    "price": 490,
    "image": "assets/img/resistance-bands-1.webp",
    "url": "products/resistance-bands/",
-   "cat": "care"
+   "cat": "care",
+   "source": "taager"
   },
   {
    "slug": "shower-head",
@@ -255,7 +286,8 @@ window.ORBIN = {
    "price": 450,
    "image": "assets/img/shower-head-1.svg",
    "url": "products/shower-head/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "slim-vest",
@@ -263,7 +295,8 @@ window.ORBIN = {
    "price": 470,
    "image": "assets/img/slim-vest-1.webp",
    "url": "products/slim-vest/",
-   "cat": "care"
+   "cat": "care",
+   "source": "taager"
   },
   {
    "slug": "spin-mop",
@@ -271,7 +304,8 @@ window.ORBIN = {
    "price": 330,
    "image": "assets/img/spin-mop-1.svg",
    "url": "products/spin-mop/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "tap-filter",
@@ -279,7 +313,8 @@ window.ORBIN = {
    "price": 460,
    "image": "assets/img/tap-filter-1.svg",
    "url": "products/tap-filter/",
-   "cat": "home"
+   "cat": "home",
+   "source": "taager"
   },
   {
    "slug": "walkie-talkie-kids",
@@ -287,7 +322,8 @@ window.ORBIN = {
    "price": 1250,
    "image": "assets/img/walkie-talkie-kids-1.webp",
    "url": "products/walkie-talkie-kids/",
-   "cat": "kids"
+   "cat": "kids",
+   "source": "taager"
   },
   {
    "slug": "wardrobe-shoes-rack",
@@ -295,7 +331,8 @@ window.ORBIN = {
    "price": 1090,
    "image": "assets/img/wardrobe-shoes-rack-1.webp",
    "url": "products/wardrobe-shoes-rack/",
-   "cat": ""
+   "cat": "",
+   "source": "taager"
   },
   {
    "slug": "water-flosser",
@@ -303,7 +340,11 @@ window.ORBIN = {
    "price": 690,
    "image": "assets/img/water-flosser-1.webp",
    "url": "products/water-flosser/",
-   "cat": "care"
+   "cat": "care",
+   "source": "taager"
   }
- ]
+ ],
+ "safka": {
+  "endpoint": ""
+ }
 };

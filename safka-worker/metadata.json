@@ -1,0 +1,10 @@
+{
+  "main_module": "worker.js",
+  "compatibility_date": "2026-01-01",
+  "bindings": [
+    {"type": "plain_text", "name": "SAFKA_MODE", "text": "dry_run"},
+    {"type": "plain_text", "name": "TOTAL_MODE", "text": "with_shipping"},
+    {"type": "plain_text", "name": "PRODUCT_MAP_JSON", "text": "{}"},
+    {"type": "kv_namespace", "name": "SAFKA_KV", "namespace_id": "1e225055da794b93bd653443afe342e8"}
+  ]
+}
