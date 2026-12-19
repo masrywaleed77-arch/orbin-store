@@ -146,6 +146,15 @@ window.ORBIN = {
    "source": "taager"
   },
   {
+   "slug": "dash-cam-4",
+   "name": "داش كام للسيارة 4 عدسات",
+   "price": 1599,
+   "image": "assets/img/dash-cam-4-1.webp",
+   "url": "products/dash-cam-4/",
+   "cat": "car",
+   "source": "safka"
+  },
+  {
    "slug": "electric-peeler",
    "name": "ماكينة تقشير كهربائية 50 وات بشفرة من الفولاذ المقاوم للصدأ 20 سم",
    "price": 498,
