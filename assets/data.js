@@ -194,7 +194,7 @@ window.ORBIN = {
    "slug": "gym-bottle-bag",
    "name": "شنطة زجاجة مغناطيسية للجيم",
    "price": 599,
-   "image": "assets/img/bottle-bag-1.webp",
+   "image": "assets/img/bottle-bag-2.webp",
    "url": "products/gym-bottle-bag/",
    "cat": "care",
    "source": "taager"
