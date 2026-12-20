@@ -340,7 +340,7 @@
       var mixed = hasSafka && hasTaager;
       if (waBtn) {
         waBtn.disabled = mixed;
-        waBtn.textContent = (safkaEndpoint && hasSafka && !hasTaager) ? "أكد الطلب" : "أرسل الطلب على واتساب";
+        waBtn.textContent = (safkaEndpoint && hasSafka && !hasTaager) ? "أكد الطلب — الدفع عند الاستلام" : "أكد الطلب على واتساب";
       }
       if (copyBtn) copyBtn.disabled = mixed;
       var ref = referenceFor(cart);
@@ -514,7 +514,7 @@
             safkaSlugs.forEach(function (s) { delete remaining[s]; });
             writeCart(remaining);
           }
-          if (waBtn) { waBtn.disabled = false; waBtn.textContent = "أرسل الطلب"; }
+          if (waBtn) { waBtn.disabled = false; waBtn.textContent = "أكد الطلب على واتساب"; }
 
           if (otherSlugs.length) {
             var extra = ok
@@ -604,6 +604,11 @@
     if (!form || !govI) return;
 
     var usingSafka = source === "safka" && !!endpoint;
+
+    /* صيغة واحدة للشيك أوت في كل صفحات المنتجات */
+    if (submitBtn) submitBtn.textContent = usingSafka ? "أكد الطلب — الدفع عند الاستلام" : "أكد الطلب على واتساب";
+    var trustEl = document.querySelector(".of-trust");
+    if (trustEl) trustEl.textContent = "هنكلمك نأكد الطلب · الدفع عند الاستلام · التوصيل من يومين لـ5 أيام عمل · استبدال أو استرجاع خلال 14 يوم للمنتج المعيب";
 
     /* Taager official table: https://taager.com/eg/info (shipping-info-2026), checked 19 Dec 2026 */
     var TAAGER_RATES = {
@@ -767,7 +772,7 @@
 
     function openWhatsApp(text, note) {
       window.open("https://wa.me/" + CFG.phone + "?text=" + encodeURIComponent(text), "_blank", "noopener");
-      status(note || "فتحنا واتساب — دوس إرسال عشان طلبك يوصلنا.");
+      status(note || "فتحنا واتساب — دوس إرسال عشان طلبك يوصلنا، وبعدها هنكلمك نأكد الطلب.");
     }
 
     function succeed(title, text) {
@@ -877,7 +882,7 @@
             var serial = res.serial_number || res.order_id || "";
             var total = typeof res.total === "number" ? " الإجمالي: " + money(res.total) + " ج.م." : "";
             succeed("تم تسجيل طلبك" + (serial ? " — رقم الطلب: " + serial : ""),
-              "هنكلمك على " + payload.phone + " لتأكيد العنوان قبل الشحن." + total);
+              "هنكلمك على " + payload.phone + " نأكد الطلب والعنوان قبل الشحن." + total);
             form.reset();
             if (qtyI) qtyI.value = 1;
             setArea("");
