@@ -191,6 +191,24 @@ window.ORBIN = {
    "source": "taager"
   },
   {
+   "slug": "gym-bottle-bag",
+   "name": "شنطة زجاجة مغناطيسية للجيم",
+   "price": 599,
+   "image": "assets/img/bottle-bag-1.webp",
+   "url": "products/gym-bottle-bag/",
+   "cat": "care",
+   "source": "taager"
+  },
+  {
+   "slug": "gym-vest",
+   "name": "فيست رياضي للتخسيس",
+   "price": 549,
+   "image": "assets/img/gym-vest-1.webp",
+   "url": "products/gym-vest/",
+   "cat": "care",
+   "source": "taager"
+  },
+  {
    "slug": "hidden-camera-detector",
    "name": "جهاز كشف الكاميرات المخفية",
    "price": 890,
@@ -206,6 +224,15 @@ window.ORBIN = {
    "image": "assets/img/kitchen-5in1-1.svg",
    "url": "products/kitchen-5in1/",
    "cat": "home",
+   "source": "taager"
+  },
+  {
+   "slug": "knee-support",
+   "name": "ركبة برباط ضغط أخضر لدعم الركبة",
+   "price": 549,
+   "image": "assets/img/knee-brace-1.webp",
+   "url": "products/knee-support/",
+   "cat": "care",
    "source": "taager"
   },
   {
