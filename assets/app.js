@@ -539,7 +539,7 @@
         var logDone = logOrder(slugs);
 
         if (!safkaEndpoint || !safkaSlugs.length) {
-          openWhatsApp(msg);
+          openWhatsApp(msg, "طلبك اتسجل عندنا — فتحنالك واتساب: دوس إرسال عشان نتأكد معاك.");
           logDone.then(function (ok) {
             if (ok) setStatus("طلبك اتسجل عندنا — كمل الإرسال في واتساب عشان نتأكد معاك.");
           });
