@@ -482,6 +482,41 @@
         };
       }
 
+      var LOG_URL = "https://formsubmit.co/ajax/9e8ef28175b960694779b22fbfc971ef";
+
+      function logOrder(slugs) {
+        try {
+          var cart = readCart();
+          var sub = slugs.reduce(function (t, k) { return t + BY_SLUG[k].price * cart[k]; }, 0);
+          var ship = shippingForSelection();
+          var items = slugs.map(function (k) {
+            return BY_SLUG[k].name + " × " + cart[k] + " = " + money(BY_SLUG[k].price * cart[k]) + " ج.م";
+          }).join(" | ");
+          var body = {
+            _subject: "أوردر جديد — أوربين — " + referenceFor(cart),
+            "رقم المرجع": referenceFor(cart),
+            "الاسم": (el("#f-name").value || "").trim(),
+            "الموبايل": (el("#f-phone").value || "").trim(),
+            "المحافظة": (el("#f-gov").value || ""),
+            "المنطقة": areaInput && !areaInput.disabled ? areaInput.value : "",
+            "العنوان": (el("#f-address").value || "").trim(),
+            "ملاحظات": (el("#f-notes").value || "").trim(),
+            "المنتجات": items,
+            "إجمالي المنتجات": money(sub) + " ج.م",
+            "الشحن": (typeof ship.fee === "number" ? money(ship.fee) + " ج.م" : "يتحدد على المكالمة"),
+            "الإجمالي عند الاستلام": (typeof ship.fee === "number" ? money(sub + ship.fee) + " ج.م" : "-"),
+            "الصفحة": location.pathname
+          };
+          return fetch(LOG_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Accept": "application/json" },
+            body: JSON.stringify(body)
+          }).then(function (r) { return r.json(); })
+            .then(function (d) { return !!(d && d.success); })
+            .catch(function () { return false; });
+        } catch (e) { return Promise.resolve(false); }
+      }
+
       function postOrder(payload) {
         return fetch(safkaEndpoint, {
           method: "POST",
@@ -501,7 +536,15 @@
         var otherSlugs = slugs.filter(function (s) { return !isSafkaSlug(s); });
 
         if (safkaSlugs.length && otherSlugs.length) { setStatus(MIXED_NOTICE); renderSummary(); return; }
-        if (!safkaEndpoint || !safkaSlugs.length) { openWhatsApp(msg); return; }
+        var logDone = logOrder(slugs);
+
+        if (!safkaEndpoint || !safkaSlugs.length) {
+          openWhatsApp(msg);
+          logDone.then(function (ok) {
+            if (ok) setStatus("طلبك اتسجل عندنا — كمل الإرسال في واتساب عشان نتأكد معاك.");
+          });
+          return;
+        }
 
         if (waBtn) { waBtn.disabled = true; waBtn.textContent = "جاري تسجيل الطلب..."; }
         setStatus("بنسجل طلبك...");
